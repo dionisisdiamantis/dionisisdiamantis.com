@@ -278,6 +278,30 @@ nav.nav-open {
 }
 .nav-links { order: 2; margin-left: auto; }
 
+/* temporary: Secret Santa tree next to the theme switch, remove after the holidays */
+.xmas-link {
+  order: 3;
+  position: relative;
+  z-index: 102;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-right: -1.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition: background 0.2s, transform 0.3s var(--ease);
+}
+.xmas-link:hover { background: var(--surface); transform: rotate(-8deg) scale(1.08); }
+.xmas-link:active { transform: scale(0.92); }
+.xmas-link svg { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+@keyframes xmas-twinkle {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(245, 197, 66, 0)); }
+  50% { filter: drop-shadow(0 0 4px rgba(245, 197, 66, 0.7)); }
+}
+@media (prefers-reduced-motion: reduce) { .xmas-link svg { animation: none; } }
+
 .nav-toggle {
   display: none;
   position: relative;
@@ -1318,7 +1342,7 @@ footer { padding: 0 var(--gutter) calc(2rem + env(safe-area-inset-bottom)); }
 
   .nav-toggle { display: block; order: 4; }
   .nav-inner { gap: 0.75rem; }
-  .theme-toggle { margin-left: auto; }
+  .xmas-link { margin-left: auto; margin-right: 0; }
   .nav-links {
     position: fixed;
     top: calc(var(--nav-h) + env(safe-area-inset-top));
