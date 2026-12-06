@@ -106,7 +106,7 @@
       flex: 1;
       display: grid;
       place-items: center;
-      padding: 2rem 1.25rem clamp(9rem, 30vw, 12rem);
+      padding: 2rem 1.25rem clamp(9.5rem, 32vw, 13.5rem);
       text-align: center;
     }
 
@@ -706,7 +706,7 @@
     .sleigh {
       position: absolute;
       left: 0; top: 0;
-      width: clamp(150px, 17vw, 260px);
+      width: clamp(190px, 21.5vw, 330px);
       height: auto;
       overflow: visible;
       filter: drop-shadow(0 0 1.4px rgba(255, 228, 160, 0.95)) drop-shadow(0 0 7px rgba(255, 210, 130, 0.4));
@@ -756,14 +756,11 @@
     .deer:nth-child(3) { width: clamp(66px, 17vw, 128px); }
     .deer svg { display: block; width: 100%; height: auto; overflow: visible; }
     .deer svg * { transform-box: view-box; }
-    .deer .shadow { transform-origin: 50px 136px; }
-    .deer .dancer { transform-origin: 50px 132px; }
-    .deer .torso  { transform-origin: 50px 132px; }
+    /* the soles of the hind hooves rest at 148.9 in the drawing: the body squashes, leans and casts its shadow about that point */
+    .deer .shadow { transform-origin: 50px 148.9px; }
+    .deer .dancer { transform-origin: 50px 148.9px; }
+    .deer .torso  { transform-origin: 50px 148.9px; }
     .deer .head   { transform-origin: 50px 62px; }
-    .deer .arm-l, .deer .arm-l-b { transform-origin: 35px 72px; }
-    .deer .arm-r, .deer .arm-r-b { transform-origin: 65px 72px; }
-    .deer .leg-l  { transform-origin: 43px 106px; }
-    .deer .leg-r  { transform-origin: 57px 106px; }
     /* they blink every few seconds, each on its own rhythm */
     .deer .eyes   { transform-origin: 50px 45px; animation: blink var(--blink, 4.6s) linear var(--blink-delay, 0s) infinite; }
     @keyframes blink {
@@ -783,59 +780,40 @@
       goes behind the body), and the eyes and muzzle slide across the head, which stays turned three-quarters
       toward us while the body is side on. These are the points each sliding part is scaled about.
     */
-    .deer .fx-body  { transform-origin: 50px 88px; }
-    .deer .fx-belly { transform-origin: 50px 93px; }
-    .deer .fx-send  { transform-origin: 58.5px 75px; }
-    .deer .fx-knot  { transform-origin: 50px 78px; }
-    .deer .fx-tail  { transform-origin: 50px 105px; }
+    .deer .fx-body  { transform-origin: 50px 90px; }
+    .deer .fx-belly { transform-origin: 50px 96px; }
+    .deer .fx-send  { transform-origin: 59px 80px; }
+    .deer .fx-knot  { transform-origin: 50px 82.5px; }
+    .deer .fx-tail  { transform-origin: 50px 111px; }
     .deer .fx-ears  { transform-origin: 50px 40px; }
     .deer .fx-ant-l { transform-origin: 43.5px 31px; }
     .deer .fx-ant-r { transform-origin: 56.5px 31px; }
-    /* the cuff and hoof at the end of a limb keep their shape when the limb points our way, and come closer */
-    .deer .arm-l .tip, .deer .arm-r .tip, .deer .arm-l-b .tip, .deer .arm-r-b .tip { transform-origin: 23.5px 92.5px; }
-    .deer .leg-l .tip, .deer .leg-r .tip { transform-origin: 43px 126px; }
     .deer .fx-eye-l { transform-origin: 43px 45px; }
     .deer .fx-eye-r { transform-origin: 57px 45px; }
     .deer .fx-muz   { transform-origin: 50px 54px; }
     .deer .fx-nose  { transform-origin: 50px 51.6px; }
 
     /* ---------- sulking: with the music off they get upset, then sit down; half angry, half sad ---------- */
-    /* standing up: the face and arms let go first, then they push up off the snow */
-    .deer .dancer, .deer .torso, .deer .shadow, .deer .leg-l, .deer .leg-r {
-      transition: transform 0.7s cubic-bezier(.34,1.3,.5,1) 0.25s;
-    }
-    .deer .head, .deer .arm-l, .deer .arm-r { transition: transform 0.5s ease-in-out; }
+    /* the script eases the body and the limbs into each of these poses (see stillPose); the CSS does the head and the face */
+    .deer .head { transition: transform 0.5s ease-in-out; }
     .deer .mood-happy, .deer .mood-angry, .deer .mood-sad { transition: opacity 0.35s ease; }
     .deer .mood-angry, .deer .mood-sad { opacity: 0; }
 
     /* music off, step 1 (.upset): still standing, the face falls and the arms cross or droop */
-    .reindeer.upset .head, .reindeer.upset .arm-l, .reindeer.upset .arm-r { transition: transform 0.7s ease-in-out; }
+    .reindeer.upset .head { transition: transform 0.7s ease-in-out; }
     .reindeer.upset .mood-happy { opacity: 0; }
     .reindeer.upset .deer.angry .mood-angry,
     .reindeer.upset .deer.sad .mood-sad { opacity: 1; }
 
-    /* step 2 (.sitting): then they slowly lower themselves into the snow */
-    .reindeer.sitting .dancer, .reindeer.sitting .torso, .reindeer.sitting .shadow {
-      transition: transform 1.4s cubic-bezier(.45,.05,.25,1);
-    }
-    .reindeer.sitting .leg-l, .reindeer.sitting .leg-r { transition: transform 1.3s cubic-bezier(.45,.05,.25,1) 0.1s; }
-    .reindeer.sitting .dancer { transform: translateY(18px); }
-    .reindeer.sitting .leg-l  { transform: rotate(70deg); }
-    .reindeer.sitting .leg-r  { transform: rotate(-70deg); }
-    .reindeer.sitting .shadow { transform: scale(1.25, 1); }
+    /* step 2 (.sitting): then they slowly lower themselves into the snow (the script again) */
 
-    /* angry: arms crossed, head turned up and away, a little huff now and then */
-    .reindeer.upset .deer.angry .arm-l { transform: rotate(-84deg); }
-    .reindeer.upset .deer.angry .arm-r { transform: rotate(84deg); }
+    /* angry: arms crossed (the script), head turned up and away, a little huff now and then */
     .reindeer.upset .deer.angry .head  { transform: rotate(-8deg); animation: deer-huff 2.6s ease-in-out 2.4s infinite; }
     .reindeer.upset .deer.angry:nth-child(3) .head { animation-delay: 3.7s; }
     .reindeer.upset .deer.angry .fume  { transform-origin: 69px 25px; animation: deer-fume 1.3s ease-in-out infinite; }
 
     /* sad: head hanging, arms limp, a tear rolling down */
     .reindeer.upset .deer.sad .head  { transform: translateY(4px) rotate(9deg); }
-    .reindeer.upset .deer.sad .arm-l { transform: rotate(-12deg); }
-    .reindeer.upset .deer.sad .arm-r { transform: rotate(12deg); }
-    .reindeer.sitting .deer.sad .torso { transform: rotate(3deg); }
     .reindeer.upset .deer.sad .tear  { animation: deer-tear 2.2s ease-in infinite; }
     .reindeer.upset .deer.sad:nth-child(4) .tear { animation-delay: -1.1s; }
 
@@ -843,16 +821,7 @@
     .deer .mood-nervous { opacity: 0; transition: opacity 0.35s ease; }
     .deer.nervous .mood-happy { opacity: 0; }
     .deer.nervous .mood-nervous { opacity: 1; transition-delay: 0.3s; }
-    .deer.seated .dancer, .deer.seated .torso, .deer.seated .shadow { transition: transform 1s cubic-bezier(.45,.05,.25,1); }
-    .deer.seated .leg-l, .deer.seated .leg-r { transition: transform 0.9s cubic-bezier(.45,.05,.25,1) 0.1s; }
-    .deer.seated .arm-l, .deer.seated .arm-r { transition: transform 0.6s ease-in-out 0.3s; }
-    .deer.seated .dancer { transform: translateY(18px); }
-    .deer.seated .leg-l  { transform: rotate(70deg); }
-    .deer.seated .leg-r  { transform: rotate(-70deg); }
-    .deer.seated .shadow { transform: scale(1.25, 1); }
-    /* hooves clasped together in front, a nervous little tremble, a bead of sweat */
-    .deer.nervous .arm-l { transform: rotate(-66deg); }
-    .deer.nervous .arm-r { transform: rotate(66deg); }
+    /* sitting, hooves clasped together in front (the script); a nervous little tremble, a bead of sweat */
     .deer.nervous .head  { animation: deer-jitter 0.16s linear 1s infinite alternate; }
     .deer.nervous:nth-child(2) .head { animation-duration: 0.19s; }
     .deer.nervous:nth-child(3) .head { animation-duration: 0.14s; }
@@ -886,6 +855,44 @@
       80% { transform: translateY(12px); opacity: 1; }
       100% { transform: translateY(16px); opacity: 0; }
     }
+
+    /* ---------- penguins: they waddle in, then flop onto their bellies and slide ---------- */
+    .penguins { position: fixed; left: 0; right: 0; bottom: calc(1px + env(safe-area-inset-bottom)); height: 0; z-index: 7; pointer-events: none; }
+    .penguin { position: absolute; left: 0; bottom: 0; width: 100px; height: auto; overflow: visible; will-change: transform; } /* the script sizes them to the reindeer */
+    .penguin * { transform-box: view-box; }
+    .penguin .p-slide, .penguin.sliding .p-stand { display: none; }
+    .penguin.sliding .p-slide { display: inline; }
+    .penguin .p-tip { transform-origin: 38px 37px; }
+    .penguin .p-waddle { transform-origin: 31px 40px; animation: peng-waddle 0.3s ease-in-out infinite alternate; }
+    .penguin .p-foot { transform-box: fill-box; transform-origin: 50% 50%; animation: peng-step 0.3s ease-in-out infinite alternate; }
+    /* standing and waiting for its turn: feet still, a slow sway */
+    .penguin.waiting .p-waddle { animation: peng-wait 0.9s ease-in-out infinite alternate; }
+    .penguin.waiting .p-foot { animation: none; }
+    .penguin.waiting .p-wing { animation-duration: 0.9s; }
+    /* midnight: hopping on the spot, flippers thrown up and flapping (each on its own beat, see --d) */
+    .penguin.cheering .p-waddle { animation: peng-cheer 0.36s ease-out var(--d, 0s) infinite alternate; }
+    .penguin.cheering .p-foot { animation: none; }
+    .penguin.cheering .p-wing-a { animation: peng-hooray-a 0.18s ease-in-out var(--d, 0s) infinite alternate; }
+    .penguin.cheering .p-wing-b { animation: peng-hooray-b 0.18s ease-in-out var(--d, 0s) infinite alternate; }
+    .penguin .p-foot-b { animation-direction: alternate-reverse; }
+    .penguin .p-wing-a { transform-origin: 21px 10px; animation: peng-wing 0.3s ease-in-out infinite alternate; }
+    .penguin .p-wing-b { transform-origin: 40px 10px; animation: peng-wing 0.3s ease-in-out infinite alternate-reverse; }
+    .penguin .p-body { transform-origin: 30px 34px; animation: peng-rock 0.7s ease-in-out infinite alternate; }
+    .penguin .p-flip { transform-origin: 34px 18px; animation: peng-flap 0.32s ease-in-out infinite alternate; }
+    .penguin .p-feet { transform-origin: 8px 29px; animation: peng-paddle 0.24s ease-in-out infinite alternate; }
+    .penguin .p-tail { transform-origin: 44px 9px; animation: peng-flutter 0.28s ease-in-out infinite alternate; }
+    @keyframes peng-waddle { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+    @keyframes peng-cheer { from { transform: translateY(0) scale(1.03, 0.96); } to { transform: translateY(-11px) scale(0.98, 1.03); } }
+    @keyframes peng-hooray-a { from { transform: rotate(52deg); } to { transform: rotate(82deg); } }
+    @keyframes peng-hooray-b { from { transform: rotate(-52deg); } to { transform: rotate(-82deg); } }
+    @keyframes peng-wait { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg) translateY(-0.6px); } }
+    @keyframes peng-step { from { transform: translate(-2px, 0); } to { transform: translate(3px, -3.6px) rotate(-8deg); } }
+    @keyframes peng-wing { from { transform: rotate(-9deg); } to { transform: rotate(10deg); } }
+    @keyframes peng-rock { from { transform: rotate(-3deg); } to { transform: rotate(2.5deg) translateY(-1px); } }
+    @keyframes peng-flap { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+    @keyframes peng-paddle { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+    @keyframes peng-flutter { from { transform: rotate(-7deg) scaleX(0.94); } to { transform: rotate(8deg) scaleX(1.06); } }
+    .snow-puff { position: absolute; bottom: 2px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: 0.9; }
 
     @media (max-width: 640px) {
       /* keep the row clear of the music buttons */
@@ -1219,58 +1226,219 @@
   </template>
   <!-- Santa's sleigh and four reindeer in a flying gallop, in silhouette against the moon; they fly to the left -->
   <template id="sleigh-tpl">
-    <svg class="sleigh" viewBox="-4 -16 296 62">
-      <g fill="#0b1633" stroke="#0b1633" stroke-linecap="round">
+    <svg class="sleigh" viewBox="-4 -18 376 64">
+      <g stroke-linecap="round" stroke-linejoin="round">
         <!-- the traces that tie the team to the sleigh, and Santa's reins up to the leader -->
-        <path d="M232 31 L180 21 L126 24 L72 20 L18 23" fill="none" stroke-width="0.9" />
-        <path d="M250 20 Q 140 6 9 13" fill="none" stroke-width="0.6" />
+        <path d="M312 31 L262 23 L200 21 L138 24 L76 20 L18 23" fill="none" stroke="#7a5230" stroke-width="0.9" />
+        <path d="M330 20 Q 180 3 9 13" fill="none" stroke="#7a5230" stroke-width="0.6" />
+        <!-- Rudolph leads, nose glowing -->
           <g transform="translate(0 3)"><g class="rd" style="animation-delay:0s">
-            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" stroke="none" />
-            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" stroke="none" />
-            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke-width="1.1" fill="none" />
-            <path d="M47.5 15.2 L50.5 12.6" stroke-width="2" fill="none" />
-            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke-width="2.3" stroke-linejoin="round" fill="none" /></g>
-            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke-width="2.5" stroke-linejoin="round" fill="none" /></g>
+            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke="#7c4f2c" stroke-width="2.3" fill="none" /><path d="M4.6 20.8 L3.5 20.6 M10.1 27.3 L9 27.5" stroke="#3a2415" stroke-width="2.5" fill="none" /></g>
+            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke="#7c4f2c" stroke-width="2.5" fill="none" /><path d="M56.9 21.3 L58 21 M53.4 29.2 L54.5 29.5" stroke="#3a2415" stroke-width="2.7" fill="none" /></g>
+            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" fill="#a56d3e" />
+            <path d="M18.5 20.6 C 24 23.4, 38 23.6, 45.6 20.6" stroke="#d9b98e" stroke-width="1.3" fill="none" opacity="0.8" />
+            <path d="M24 12.4 C 32 11.4, 41 12, 46 14.6" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.22" />
+            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" fill="#a56d3e" />
+            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke="#dab57c" stroke-width="1.1" fill="none" />
+            <path d="M47.5 15.2 L50.5 12.6" stroke="#f3e7d3" stroke-width="2" fill="none" />
+            <!-- harness: a red collar with a bell -->
+            <path d="M16.6 11.2 C 17.8 14.4, 19 17.6, 21.6 20.6" stroke="#d63a3a" stroke-width="1.8" fill="none" /><circle cx="21" cy="21" r="1.15" fill="#f5c542" />
+            <circle cx="5.3" cy="7.7" r="0.65" fill="#1a0f08" /><circle cx="0.9" cy="9.7" r="3.4" fill="#ff5a4a" opacity="0.35" /><circle cx="0.9" cy="9.7" r="1.7" fill="#ff5a4a" />
           </g></g>
-          <g transform="translate(54 0)"><g class="rd" style="animation-delay:-0.17s">
-            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" stroke="none" />
-            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" stroke="none" />
-            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke-width="1.1" fill="none" />
-            <path d="M47.5 15.2 L50.5 12.6" stroke-width="2" fill="none" />
-            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke-width="2.3" stroke-linejoin="round" fill="none" /></g>
-            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke-width="2.5" stroke-linejoin="round" fill="none" /></g>
+        <!-- four pairs behind him: the far one of each pair a little ahead, higher and in shade -->
+          <g transform="translate(69 -4.5)"><g class="rd" style="animation-delay:-0.3s">
+            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke="#63401f" stroke-width="2.3" fill="none" /><path d="M4.6 20.8 L3.5 20.6 M10.1 27.3 L9 27.5" stroke="#3a2415" stroke-width="2.5" fill="none" /></g>
+            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke="#63401f" stroke-width="2.5" fill="none" /><path d="M56.9 21.3 L58 21 M53.4 29.2 L54.5 29.5" stroke="#3a2415" stroke-width="2.7" fill="none" /></g>
+            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" fill="#84542e" />
+            <path d="M18.5 20.6 C 24 23.4, 38 23.6, 45.6 20.6" stroke="#d9b98e" stroke-width="1.3" fill="none" opacity="0.8" />
+            <path d="M24 12.4 C 32 11.4, 41 12, 46 14.6" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.22" />
+            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" fill="#84542e" />
+            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke="#dab57c" stroke-width="1.1" fill="none" />
+            <path d="M47.5 15.2 L50.5 12.6" stroke="#f3e7d3" stroke-width="2" fill="none" />
+            <!-- harness: a red collar with a bell -->
+            <path d="M16.6 11.2 C 17.8 14.4, 19 17.6, 21.6 20.6" stroke="#d63a3a" stroke-width="1.8" fill="none" /><circle cx="21" cy="21" r="1.15" fill="#f5c542" />
+            <circle cx="5.3" cy="7.7" r="0.65" fill="#1a0f08" /><circle cx="1" cy="9.7" r="0.95" fill="#3b2416" />
           </g></g>
-          <g transform="translate(108 4)"><g class="rd" style="animation-delay:-0.08s">
-            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" stroke="none" />
-            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" stroke="none" />
-            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke-width="1.1" fill="none" />
-            <path d="M47.5 15.2 L50.5 12.6" stroke-width="2" fill="none" />
-            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke-width="2.3" stroke-linejoin="round" fill="none" /></g>
-            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke-width="2.5" stroke-linejoin="round" fill="none" /></g>
+          <g transform="translate(58 0)"><g class="rd" style="animation-delay:-0.17s">
+            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke="#7c4f2c" stroke-width="2.3" fill="none" /><path d="M4.6 20.8 L3.5 20.6 M10.1 27.3 L9 27.5" stroke="#3a2415" stroke-width="2.5" fill="none" /></g>
+            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke="#7c4f2c" stroke-width="2.5" fill="none" /><path d="M56.9 21.3 L58 21 M53.4 29.2 L54.5 29.5" stroke="#3a2415" stroke-width="2.7" fill="none" /></g>
+            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" fill="#a56d3e" />
+            <path d="M18.5 20.6 C 24 23.4, 38 23.6, 45.6 20.6" stroke="#d9b98e" stroke-width="1.3" fill="none" opacity="0.8" />
+            <path d="M24 12.4 C 32 11.4, 41 12, 46 14.6" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.22" />
+            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" fill="#a56d3e" />
+            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke="#dab57c" stroke-width="1.1" fill="none" />
+            <path d="M47.5 15.2 L50.5 12.6" stroke="#f3e7d3" stroke-width="2" fill="none" />
+            <!-- harness: a red collar with a bell -->
+            <path d="M16.6 11.2 C 17.8 14.4, 19 17.6, 21.6 20.6" stroke="#d63a3a" stroke-width="1.8" fill="none" /><circle cx="21" cy="21" r="1.15" fill="#f5c542" />
+            <circle cx="5.3" cy="7.7" r="0.65" fill="#1a0f08" /><circle cx="1" cy="9.7" r="0.95" fill="#3b2416" />
           </g></g>
-          <g transform="translate(162 1)"><g class="rd" style="animation-delay:-0.25s">
-            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" stroke="none" />
-            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" stroke="none" />
-            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke-width="1.1" fill="none" />
-            <path d="M47.5 15.2 L50.5 12.6" stroke-width="2" fill="none" />
-            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke-width="2.3" stroke-linejoin="round" fill="none" /></g>
-            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke-width="2.5" stroke-linejoin="round" fill="none" /></g>
+          <g transform="translate(131 -0.5)"><g class="rd" style="animation-delay:-0.38s">
+            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke="#63401f" stroke-width="2.3" fill="none" /><path d="M4.6 20.8 L3.5 20.6 M10.1 27.3 L9 27.5" stroke="#3a2415" stroke-width="2.5" fill="none" /></g>
+            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke="#63401f" stroke-width="2.5" fill="none" /><path d="M56.9 21.3 L58 21 M53.4 29.2 L54.5 29.5" stroke="#3a2415" stroke-width="2.7" fill="none" /></g>
+            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" fill="#84542e" />
+            <path d="M18.5 20.6 C 24 23.4, 38 23.6, 45.6 20.6" stroke="#d9b98e" stroke-width="1.3" fill="none" opacity="0.8" />
+            <path d="M24 12.4 C 32 11.4, 41 12, 46 14.6" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.22" />
+            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" fill="#84542e" />
+            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke="#dab57c" stroke-width="1.1" fill="none" />
+            <path d="M47.5 15.2 L50.5 12.6" stroke="#f3e7d3" stroke-width="2" fill="none" />
+            <!-- harness: a red collar with a bell -->
+            <path d="M16.6 11.2 C 17.8 14.4, 19 17.6, 21.6 20.6" stroke="#d63a3a" stroke-width="1.8" fill="none" /><circle cx="21" cy="21" r="1.15" fill="#f5c542" />
+            <circle cx="5.3" cy="7.7" r="0.65" fill="#1a0f08" /><circle cx="1" cy="9.7" r="0.95" fill="#3b2416" />
           </g></g>
-        <!-- the sleigh: a high back, a low front, runners that curl up at the front -->
-        <g transform="translate(226 8)">
-          <path d="M6 12 C 2 12, 0 16, 3 19 C 6 22, 10 22.5, 14 24 L 58 24 C 63 24, 66 20, 66 12 L 66 5 C 66 2, 63 1, 61 3 L 58 10 L 22 12 Z" stroke="none" />
-          <path d="M-1 22.5 C -6 24, -5 31, 1 31 L 60 31 C 64 31, 67 29.5, 67 27" fill="none" stroke-width="1.8" />
-          <path d="M15 24 L 13 31 M 50 24 L 52 31" fill="none" stroke-width="1.6" />
-          <!-- the sack of presents behind Santa -->
-          <path d="M50 10 C 46 4, 48 -6, 56 -8 C 63 -9, 67 -3, 66 4 C 66 8, 64 11, 60 11 Z" stroke="none" />
-          <path d="M55 -8 L 53 -12 M56 -8 L 59 -12" fill="none" stroke-width="1.1" />
-          <!-- Santa: round coat, beard, a hat that flops back, one arm out holding the reins -->
-          <path d="M28 12 C 27 4, 31 -1, 37 -1 C 44 -1, 47 4, 46 12 Z" stroke="none" />
-          <circle cx="36" cy="-5" r="4.6" stroke="none" />
-          <path d="M32.2 -4 C 31 0, 32 3, 35 4.5 C 36 2, 36 -1, 35 -3 Z" stroke="none" />
-          <path d="M32 -7.5 C 34 -13, 40 -14, 45 -10 L 47 -7 L 43 -8.5 C 40 -9.5, 38 -8, 40 -7 Z" stroke="none" />
-          <circle cx="47.6" cy="-6.4" r="1.7" stroke="none" />
-          <path d="M33 3 L 24 6" fill="none" stroke-width="3" />
+          <g transform="translate(120 4)"><g class="rd" style="animation-delay:-0.08s">
+            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke="#7c4f2c" stroke-width="2.3" fill="none" /><path d="M4.6 20.8 L3.5 20.6 M10.1 27.3 L9 27.5" stroke="#3a2415" stroke-width="2.5" fill="none" /></g>
+            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke="#7c4f2c" stroke-width="2.5" fill="none" /><path d="M56.9 21.3 L58 21 M53.4 29.2 L54.5 29.5" stroke="#3a2415" stroke-width="2.7" fill="none" /></g>
+            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" fill="#a56d3e" />
+            <path d="M18.5 20.6 C 24 23.4, 38 23.6, 45.6 20.6" stroke="#d9b98e" stroke-width="1.3" fill="none" opacity="0.8" />
+            <path d="M24 12.4 C 32 11.4, 41 12, 46 14.6" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.22" />
+            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" fill="#a56d3e" />
+            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke="#dab57c" stroke-width="1.1" fill="none" />
+            <path d="M47.5 15.2 L50.5 12.6" stroke="#f3e7d3" stroke-width="2" fill="none" />
+            <!-- harness: a red collar with a bell -->
+            <path d="M16.6 11.2 C 17.8 14.4, 19 17.6, 21.6 20.6" stroke="#d63a3a" stroke-width="1.8" fill="none" /><circle cx="21" cy="21" r="1.15" fill="#f5c542" />
+            <circle cx="5.3" cy="7.7" r="0.65" fill="#1a0f08" /><circle cx="1" cy="9.7" r="0.95" fill="#3b2416" />
+          </g></g>
+          <g transform="translate(193 -3.5)"><g class="rd" style="animation-delay:-0.12s">
+            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke="#63401f" stroke-width="2.3" fill="none" /><path d="M4.6 20.8 L3.5 20.6 M10.1 27.3 L9 27.5" stroke="#3a2415" stroke-width="2.5" fill="none" /></g>
+            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke="#63401f" stroke-width="2.5" fill="none" /><path d="M56.9 21.3 L58 21 M53.4 29.2 L54.5 29.5" stroke="#3a2415" stroke-width="2.7" fill="none" /></g>
+            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" fill="#84542e" />
+            <path d="M18.5 20.6 C 24 23.4, 38 23.6, 45.6 20.6" stroke="#d9b98e" stroke-width="1.3" fill="none" opacity="0.8" />
+            <path d="M24 12.4 C 32 11.4, 41 12, 46 14.6" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.22" />
+            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" fill="#84542e" />
+            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke="#dab57c" stroke-width="1.1" fill="none" />
+            <path d="M47.5 15.2 L50.5 12.6" stroke="#f3e7d3" stroke-width="2" fill="none" />
+            <!-- harness: a red collar with a bell -->
+            <path d="M16.6 11.2 C 17.8 14.4, 19 17.6, 21.6 20.6" stroke="#d63a3a" stroke-width="1.8" fill="none" /><circle cx="21" cy="21" r="1.15" fill="#f5c542" />
+            <circle cx="5.3" cy="7.7" r="0.65" fill="#1a0f08" /><circle cx="1" cy="9.7" r="0.95" fill="#3b2416" />
+          </g></g>
+          <g transform="translate(182 1)"><g class="rd" style="animation-delay:-0.25s">
+            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke="#7c4f2c" stroke-width="2.3" fill="none" /><path d="M4.6 20.8 L3.5 20.6 M10.1 27.3 L9 27.5" stroke="#3a2415" stroke-width="2.5" fill="none" /></g>
+            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke="#7c4f2c" stroke-width="2.5" fill="none" /><path d="M56.9 21.3 L58 21 M53.4 29.2 L54.5 29.5" stroke="#3a2415" stroke-width="2.7" fill="none" /></g>
+            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" fill="#a56d3e" />
+            <path d="M18.5 20.6 C 24 23.4, 38 23.6, 45.6 20.6" stroke="#d9b98e" stroke-width="1.3" fill="none" opacity="0.8" />
+            <path d="M24 12.4 C 32 11.4, 41 12, 46 14.6" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.22" />
+            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" fill="#a56d3e" />
+            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke="#dab57c" stroke-width="1.1" fill="none" />
+            <path d="M47.5 15.2 L50.5 12.6" stroke="#f3e7d3" stroke-width="2" fill="none" />
+            <!-- harness: a red collar with a bell -->
+            <path d="M16.6 11.2 C 17.8 14.4, 19 17.6, 21.6 20.6" stroke="#d63a3a" stroke-width="1.8" fill="none" /><circle cx="21" cy="21" r="1.15" fill="#f5c542" />
+            <circle cx="5.3" cy="7.7" r="0.65" fill="#1a0f08" /><circle cx="1" cy="9.7" r="0.95" fill="#3b2416" />
+          </g></g>
+          <g transform="translate(255 -1.5)"><g class="rd" style="animation-delay:-0.21s">
+            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke="#63401f" stroke-width="2.3" fill="none" /><path d="M4.6 20.8 L3.5 20.6 M10.1 27.3 L9 27.5" stroke="#3a2415" stroke-width="2.5" fill="none" /></g>
+            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke="#63401f" stroke-width="2.5" fill="none" /><path d="M56.9 21.3 L58 21 M53.4 29.2 L54.5 29.5" stroke="#3a2415" stroke-width="2.7" fill="none" /></g>
+            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" fill="#84542e" />
+            <path d="M18.5 20.6 C 24 23.4, 38 23.6, 45.6 20.6" stroke="#d9b98e" stroke-width="1.3" fill="none" opacity="0.8" />
+            <path d="M24 12.4 C 32 11.4, 41 12, 46 14.6" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.22" />
+            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" fill="#84542e" />
+            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke="#dab57c" stroke-width="1.1" fill="none" />
+            <path d="M47.5 15.2 L50.5 12.6" stroke="#f3e7d3" stroke-width="2" fill="none" />
+            <!-- harness: a red collar with a bell -->
+            <path d="M16.6 11.2 C 17.8 14.4, 19 17.6, 21.6 20.6" stroke="#d63a3a" stroke-width="1.8" fill="none" /><circle cx="21" cy="21" r="1.15" fill="#f5c542" />
+            <circle cx="5.3" cy="7.7" r="0.65" fill="#1a0f08" /><circle cx="1" cy="9.7" r="0.95" fill="#3b2416" />
+          </g></g>
+          <g transform="translate(244 3)"><g class="rd" style="animation-delay:-0.04s">
+            <g class="fore"><path d="M17.5 19.5 L11 21.8 L3.5 20.6 M21 21.5 L15.5 26 L9 27.5" stroke="#7c4f2c" stroke-width="2.3" fill="none" /><path d="M4.6 20.8 L3.5 20.6 M10.1 27.3 L9 27.5" stroke="#3a2415" stroke-width="2.5" fill="none" /></g>
+            <g class="hind"><path d="M43.5 20 L50.5 23 L58 21 M41 22 L46.5 27.5 L54.5 29.5" stroke="#7c4f2c" stroke-width="2.5" fill="none" /><path d="M56.9 21.3 L58 21 M53.4 29.2 L54.5 29.5" stroke="#3a2415" stroke-width="2.7" fill="none" /></g>
+            <path d="M47 15 C 44 11, 30 11, 22 12 C 18 12, 15 10, 12.5 6.5 C 11 4.5, 8 4.5, 5.5 6 C 3.5 7, 1 8, 0.6 9.6 C 0.4 10.8, 2.4 11.4, 4.5 11.2 C 6.5 11, 8 11, 9.5 12.5 C 11 15, 13 17.5, 16 19.5 C 20 22.5, 26 23.5, 32 23.4 C 38 23.3, 43 22.6, 46.5 20.6 C 49 19, 49.4 16.5, 47 15 Z" fill="#a56d3e" />
+            <path d="M18.5 20.6 C 24 23.4, 38 23.6, 45.6 20.6" stroke="#d9b98e" stroke-width="1.3" fill="none" opacity="0.8" />
+            <path d="M24 12.4 C 32 11.4, 41 12, 46 14.6" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.22" />
+            <path d="M11.4 5 L13.6 1.6 L12.4 5.4 Z" fill="#a56d3e" />
+            <path d="M10.6 4.6 C 11.6 0, 14.5 -3.5, 19 -5.4 M13.6 -0.6 L12.4 -4.6 M16.4 -3.6 L16.6 -8 M9.2 5 C 7.8 1, 8.6 -3, 11.8 -6.4 M9 0.4 L5.4 -1.6 M10.1 -3.4 L7.6 -6.6" stroke="#dab57c" stroke-width="1.1" fill="none" />
+            <path d="M47.5 15.2 L50.5 12.6" stroke="#f3e7d3" stroke-width="2" fill="none" />
+            <!-- harness: a red collar with a bell -->
+            <path d="M16.6 11.2 C 17.8 14.4, 19 17.6, 21.6 20.6" stroke="#d63a3a" stroke-width="1.8" fill="none" /><circle cx="21" cy="21" r="1.15" fill="#f5c542" />
+            <circle cx="5.3" cy="7.7" r="0.65" fill="#1a0f08" /><circle cx="1" cy="9.7" r="0.95" fill="#3b2416" />
+          </g></g>
+        <!-- the sleigh: red, with gold runners that curl up at the front, a high back and a sack of presents -->
+        <g transform="translate(306 8)">
+          <path d="M-1 22.5 C -6.5 24, -5.5 31, 1 31 L 60 31 C 64.5 31, 67.5 29.5, 67.5 26.5" fill="none" stroke="#e8bf52" stroke-width="1.9" />
+          <path d="M-1 22.5 C -4.4 21.4, -5 18.4, -2.6 17" fill="none" stroke="#e8bf52" stroke-width="1.5" />
+          <path d="M15 24 L 13 31 M 50 24 L 52 31" fill="none" stroke="#b8891a" stroke-width="1.6" />
+          <!-- presents poking out of the sack -->
+          <g transform="rotate(-12 55 -10)"><rect x="51.6" y="-13.6" width="6.6" height="6.6" rx="0.8" fill="#3b82f6" /><path d="M54.9 -13.6 V -7 M51.6 -10.3 H 58.2" stroke="#fff" stroke-width="0.9" fill="none" /></g>
+          <g transform="rotate(11 62 -9)"><rect x="59" y="-12.4" width="6" height="6" rx="0.8" fill="#1f9d55" /><path d="M62 -12.4 V -6.4 M59 -9.4 H 65" stroke="#f5c542" stroke-width="0.9" fill="none" /></g>
+          <path d="M49 11.5 C 45 4, 47 -6, 55.5 -8 C 63 -9.5, 68 -3, 67 4.5 C 66.8 8.5, 65 11.5, 61 12 Z" fill="#a37444" />
+          <path d="M58 -8.6 C 64 -8, 67.6 -2.5, 67 4.5 C 66.8 8.5, 65 11.5, 61 12 C 63.4 6, 63 -3, 58 -8.6 Z" fill="#000" opacity="0.22" />
+          <path d="M51 -5 C 54 -7.6, 59.4 -8.4, 62.6 -7" fill="none" stroke="#6b4423" stroke-width="1.1" />
+          <!-- Santa: red coat with a belt, beard, a hat that flops back, one arm out holding the reins -->
+          <path d="M27 13 C 26 4, 30.5 -1.5, 37 -1.5 C 44 -1.5, 47.5 4, 46.5 13 Z" fill="#d63a3a" />
+          <path d="M40 -1 C 45 0.5, 47.3 5, 46.5 13 L 42 13 C 43 7, 42.6 2.5, 40 -1 Z" fill="#000" opacity="0.18" />
+          <path d="M27.2 8.2 C 33 9.5, 41 9.5, 46.7 8.2" fill="none" stroke="#1c1c22" stroke-width="1.8" stroke-linecap="butt" />
+          <rect x="30.2" y="7.4" width="2.8" height="2.6" rx="0.4" fill="#f5c542" />
+          <circle cx="35.6" cy="-5" r="4.4" fill="#f3c9a4" />
+          <path d="M31.2 -5.4 C 29.4 -1.6, 30.2 3.4, 34.6 5.8 C 37.6 4.6, 38.6 0.4, 37.6 -2.8 C 35.6 -1.6, 33 -2.6, 31.2 -5.4 Z" fill="#fff" />
+          <circle cx="31.5" cy="-4.9" r="0.95" fill="#e79a86" />
+          <circle cx="33.7" cy="-6.5" r="0.55" fill="#2b1b12" />
+          <path d="M31.4 -7.8 C 33.6 -13.6, 40 -14.6, 45 -10.6 L 47.4 -7 L 43.4 -8.8 C 41 -9.8, 40 -8.6, 40.4 -7.4 Z" fill="#d63a3a" />
+          <path d="M31 -7.5 C 34 -9.5, 38 -9.3, 40.6 -7.4" fill="none" stroke="#fff" stroke-width="2" />
+          <circle cx="47.8" cy="-6.4" r="1.9" fill="#fff" />
+          <path d="M34 2.5 L 25.4 5.9" fill="none" stroke="#d63a3a" stroke-width="3.2" />
+          <path d="M26.6 5.4 L 25.4 5.9" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="butt" />
+          <circle cx="23.7" cy="6.5" r="1.8" fill="#1c1c22" />
+          <!-- the body of the sleigh, in front of his legs -->
+          <path d="M4 14 C 0 14.2, -1.4 18.6, 2.6 20.8 C 7 23.4, 12 24.2, 16 24.2 L 56 24.2 C 63.5 24.2, 67.5 19, 67.5 10 L 67.5 2 C 67.5 -1.6, 64 -2.6, 62 0.4 C 60.4 4, 58.4 9.2, 54 11.2 L 24 12.6 C 16 13, 10 13.4, 4 14 Z" fill="#c8323a" />
+          <path d="M2.6 20.8 C 7 23.4, 12 24.2, 16 24.2 L 56 24.2 C 61.6 24.2, 65.4 21.2, 66.8 16.4 C 63 19.6, 58 20.6, 52 20.6 L 16 20.6 C 10 20.6, 5.6 20.4, 2.6 20.8 Z" fill="#8f1b26" />
+          <path d="M4 14 C 10 13.4, 16 13, 24 12.6 L 54 11.2 C 58.4 9.2, 60.4 4, 62 0.4 C 64 -2.6, 67.5 -1.6, 67.5 2" fill="none" stroke="#f5c542" stroke-width="1" />
+          <path d="M29 18.6 C 33 15, 41 15, 45 18.6 M34.5 18.8 C 36 17.3, 38 17.3, 39.5 18.8" fill="none" stroke="#f5c542" stroke-width="0.8" />
+          <path d="M8 15.6 C 14 15, 20 14.8, 26 14.6" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.35" />
+        </g>
+      </g>
+    </svg>
+  </template>
+  <!-- a chubby penguin, drawn facing right twice over: upright, to waddle, and on its belly, to slide
+       (the script shows one or the other); the scarf takes a colour from the script -->
+  <template id="penguin-tpl">
+    <svg class="penguin" viewBox="-8 -4 78 46">
+      <!-- walking: upright and seen three-quarters on, flippers held out either side for balance, rocking from foot to foot -->
+      <g class="p-stand">
+        <ellipse cx="31" cy="40.6" rx="18" ry="2.7" fill="#0a1630" opacity="0.22" />
+        <!-- p-tip is tipped forward by the script as it flops down; p-waddle rocks from foot to foot -->
+        <g class="p-tip"><g class="p-waddle">
+          <!-- the far flipper, then tail and feet -->
+          <g class="p-wing p-wing-b"><path d="M39 6.6 C 48 7, 57 12.6, 62.4 21.4 C 55.6 20.6, 47 18.2, 39.6 15.4 Z" fill="#141b2e" /><path d="M42 12.4 C 48 14.4, 54 17, 59.6 20" fill="none" stroke="#3b4868" stroke-width="1.5" stroke-linecap="round" /></g>
+          <path d="M15.6 31.6 L 7.6 37.6 L 17 37.2 Z" fill="#141b2e" />
+          <g class="p-foot p-foot-a"><ellipse cx="24.6" cy="39.7" rx="6.2" ry="2.5" fill="#e0851a" /><path d="M21.6 39.2 L 20 41.4 M24.8 39.4 V 41.9 M28 39.2 L 29.6 41.4" stroke="#b8650f" stroke-width="0.8" fill="none" stroke-linecap="round" /></g>
+          <g class="p-foot p-foot-b"><ellipse cx="37.4" cy="39.9" rx="6.4" ry="2.6" fill="#f59b2b" /><path d="M34.2 39.4 L 32.6 41.6 M37.6 39.6 V 42.1 M41 39.4 L 42.6 41.6" stroke="#c9720f" stroke-width="0.8" fill="none" stroke-linecap="round" /></g>
+          <!-- round body: a dark back showing down one side, and a great white front -->
+          <path d="M30.5 -3 C 42 -3, 49 8, 49 21 C 49 33, 41.6 39.5, 31.2 39.5 C 20.8 39.5, 13.6 33, 13.6 21 C 13.6 8, 19 -3, 30.5 -3 Z" fill="#1d2740" />
+          <path d="M33 1.6 C 42 2.6, 47.2 11, 47.2 21.5 C 47.2 32, 41 38.5, 32.6 38.5 C 24.8 38.5, 18.6 33, 18.2 23 C 17.8 12.6, 23.4 1.6, 33 1.6 Z" fill="#f8f9fc" />
+          <path d="M25 35.6 C 31 39.6, 41.6 37.6, 45.6 28 C 45.4 34.4, 39.6 38.5, 32.6 38.5 C 29.6 38.5, 27 37.4, 25 35.6 Z" fill="#d5ddec" />
+          <!-- head -->
+          <circle cx="32" cy="-6.6" r="10" fill="#1d2740" />
+          <ellipse cx="36" cy="-4.8" rx="6.5" ry="6.2" fill="#f8f9fc" />
+          <ellipse cx="37.6" cy="-1.8" rx="2.3" ry="1.4" fill="#f7a8a0" opacity="0.7" />
+          <path d="M40.8 -7 L 48.8 -4.4 L 40.8 -2 Z" fill="#f59b2b" /><path d="M40.8 -4.4 L 48.8 -4.4 L 40.8 -2 Z" fill="#e0851a" />
+          <circle cx="35.6" cy="-8.4" r="1.9" fill="#11151f" /><circle cx="36.2" cy="-9" r="0.65" fill="#fff" />
+          <!-- scarf, one end hanging down the back -->
+          <path d="M19 3.8 C 16.4 8.4, 16 13.6, 17.8 18.2 L 21.6 16.8 C 20.4 13.2, 21 9.4, 23.2 6.2 Z" fill="var(--scarf, #d63a3a)" />
+          <path d="M18.6 1.2 C 25.6 5.8, 38.4 5.8, 45 1.4 L 46 5.4 C 38.4 10, 25 9.8, 17.8 5.2 Z" fill="var(--scarf, #d63a3a)" />
+          <path d="M18.2 3.4 C 25.2 7.8, 38.6 8, 45.6 3.6 L 46 5.4 C 38.4 10, 25 9.8, 17.8 5.2 Z" fill="#000" opacity="0.18" />
+          <!-- the near flipper -->
+          <g class="p-wing p-wing-a"><path d="M21.6 7 C 13 7.6, 4.4 13.6, -1.6 23.6 C 5.6 22.2, 14 19, 21.8 15.6 Z" fill="#141b2e" /><path d="M18.4 12.6 C 12 15, 6 18.6, 1.6 22" fill="none" stroke="#3b4868" stroke-width="1.5" stroke-linecap="round" /></g>
+        </g></g>
+      </g>
+      <g class="p-slide">
+        <ellipse cx="31" cy="38.6" rx="25" ry="2.6" fill="#0a1630" opacity="0.22" />
+        <g class="p-body">
+          <!-- feet paddling behind -->
+          <g class="p-feet"><path d="M8 27 L -2 23.5 L 0.5 27.6 L -3.5 30 L 7 31.5 Z" fill="#f59b2b" /><path d="M9 30 L -0.5 30.5 L 2.6 33 L 0 36 L 10 34.4 Z" fill="#e0851a" /></g>
+          <!-- round body and head -->
+          <path d="M5 24 C 5 12, 17 6.5, 31 7.5 C 43 8, 51 11, 54 17 C 60 27, 52 35.5, 36 36.5 C 19 37.5, 5 33.5, 5 24 Z" fill="#1d2740" />
+          <path d="M8 26 C 13 21.5, 24 23, 34 24 C 43 25, 50 23.5, 55.6 20.4 C 58 28.5, 51 35.5, 36 36.5 C 20 37.4, 8.6 33.6, 8 26 Z" fill="#f8f9fc" />
+          <path d="M12 31 C 22 36.6, 44 36.6, 54.5 27.6 C 52 33, 45 36, 36 36.5 C 25 37.2, 16 35.4, 12 31 Z" fill="#cfd8ea" />
+          <path d="M14 13.5 C 20 9.6, 28 8.6, 35 9.2" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="0.18" />
+          <circle cx="52" cy="14.5" r="10.5" fill="#1d2740" />
+          <ellipse cx="56" cy="16.6" rx="6.6" ry="6.4" fill="#f8f9fc" />
+          <ellipse cx="57.6" cy="19.6" rx="2.4" ry="1.5" fill="#f7a8a0" opacity="0.7" />
+          <path d="M60.6 14.4 L 68.4 17 L 60.6 19.4 Z" fill="#f59b2b" /><path d="M60.6 17 L 68.4 17 L 60.6 19.4 Z" fill="#e0851a" />
+          <circle cx="55.4" cy="12.8" r="1.9" fill="#11151f" /><circle cx="56" cy="12.2" r="0.65" fill="#fff" />
+          <!-- scarf, its end streaming back -->
+          <path class="p-tail" d="M45 9.5 C 38 5, 31 7.5, 25 3.4 L 24.4 7.2 C 30 10.6, 37 9, 43.6 13 Z" fill="var(--scarf, #d63a3a)" />
+          <path d="M44.6 6 C 46.6 11.5, 46.4 18, 48.6 24.4 L 45 25.4 C 42.6 18.6, 42.8 12, 41 7.2 Z" fill="var(--scarf, #d63a3a)" />
+          <path d="M43.4 6.6 C 45.2 12, 45 18.4, 47.2 24.8 L 45 25.4 C 42.6 18.6, 42.8 12, 41 7.2 Z" fill="#000" opacity="0.18" />
+          <!-- flipper held back, flapping with the fun of it -->
+          <path class="p-flip" d="M35 17 C 28 9, 18 6.5, 11 8.6 C 16 12.6, 23 17.6, 29 24.4 C 33 23.4, 35.6 20.4, 35 17 Z" fill="#141b2e" />
         </g>
       </g>
     </svg>
@@ -1298,68 +1466,71 @@
   </template>
 
   <div class="reindeer" aria-hidden="true"></div>
+  <!-- penguins slide across the snow in front of them every so often (added by the script) -->
+  <div class="penguins" aria-hidden="true"></div>
   <!-- shapes shared by all five reindeer: each is drawn in a shadow tone, then again a little up and to the
        left in its own colour, cut to its outline, which leaves a soft shadow down the right-hand side -->
   <svg class="deer-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <path id="dz-body" d="M50 60 C 37 60, 30 72, 30 88 C 30 104, 38 114, 50 114 C 62 114, 70 104, 70 88 C 70 72, 63 60, 50 60 Z" />
+      <path id="dz-body" d="M50 59 C 36 59, 26 68, 26 82 C 26 92, 28.5 100, 30.5 106 C 33 114, 40 119.5, 50 119.5 C 60 119.5, 67 114, 69.5 106 C 71.5 100, 74 92, 74 82 C 74 68, 64 59, 50 59 Z" />
       <path id="dz-head" d="M50 27 C 60.5 27, 67.5 34.5, 67.5 44.5 C 67.5 54.5, 60 61.5, 50 61.5 C 40 61.5, 32.5 54.5, 32.5 44.5 C 32.5 34.5, 39.5 27, 50 27 Z" />
       <path id="dz-tail" d="M44.5 106 C 43 102, 46 98.5, 49 99.5 C 50.5 96.5, 55.5 97.5, 55.5 101 C 58.5 102, 58.5 107, 55.5 108 C 55 111.5, 50 112.5, 48 110 C 45 111, 43 108.5, 44.5 106 Z" />
-      <ellipse id="dz-belly" cx="50" cy="93" rx="13.5" ry="17.5" />
+      <ellipse id="dz-belly" cx="50" cy="96" rx="15" ry="19.5" />
       <ellipse id="dz-muzzle" cx="50" cy="55" rx="9.5" ry="6.8" />
       <clipPath id="dz-body-clip"><use href="#dz-body" /></clipPath>
       <clipPath id="dz-head-clip"><use href="#dz-head" /></clipPath>
       <clipPath id="dz-tail-clip"><use href="#dz-tail" /></clipPath>
       <clipPath id="dz-belly-clip"><use href="#dz-belly" /></clipPath>
       <clipPath id="dz-muzzle-clip"><use href="#dz-muzzle" /></clipPath>
+      <!-- shadows on the snow: dark in the middle, fading to nothing at the edge -->
+      <radialGradient id="dz-shade"><stop offset="0" stop-color="#0a1630" stop-opacity="0.5" /><stop offset="0.55" stop-color="#0a1630" stop-opacity="0.3" /><stop offset="1" stop-color="#0a1630" stop-opacity="0" /></radialGradient>
     </defs>
   </svg>
   <template id="deer-tpl">
     <div class="deer">
-      <svg viewBox="0 0 100 140">
+      <svg viewBox="0 0 100 156">
         <g class="mover">
-        <ellipse class="shadow" cx="50" cy="136" rx="22" ry="4" fill="#0a1630" opacity="0.35" />
+        <!-- the shadow on the snow, right under the hooves, and a darker patch where each hoof touches (moved by the script) -->
+        <ellipse class="shadow" cx="50" cy="148.9" rx="31" ry="5.6" fill="url(#dz-shade)" />
+        <ellipse class="foot-shade" cy="148.6" rx="8.6" ry="2.3" fill="url(#dz-shade)" /><ellipse class="foot-shade" cy="148.6" rx="8.6" ry="2.3" fill="url(#dz-shade)" />
         <g class="dancer">
           <g class="torso">
-            <!-- hind legs -->
-            <g class="leg-l"><path d="M43 104 V 122.5" stroke="#9a6339" stroke-width="10.5" stroke-linecap="round" /><path d="M46.2 107 V 120" stroke="#7a4827" stroke-width="3" stroke-linecap="round" /><path d="M39.9 106 V 117" stroke="#bd8250" stroke-width="1.5" stroke-linecap="round" /><g class="tip"><path d="M37 124 q 1 -2.6 3.2 -1.8 q 1.4 -2 3.6 -0.4 q 2 -1.2 3.4 0.2 q 2 0.4 1.6 2.6 z" fill="#f5e6cb" /><path d="M36.4 131.8 C 36 126.8, 38.6 123.8, 43 123.8 C 47.4 123.8, 50 126.8, 49.6 131.8 C 47.4 132.6, 38.6 132.6, 36.4 131.8 Z" fill="#4a2e1c" /><path d="M43 124.6 V 131.8" stroke="#2c1a0f" stroke-width="0.8" /><path d="M38.6 127.2 Q 39.6 125.4 41.6 125.1" stroke="#7a5238" stroke-width="1" fill="none" stroke-linecap="round" /></g></g>
-            <g class="leg-r"><g transform="matrix(-1 0 0 1 100 0)"><path d="M43 104 V 122.5" stroke="#9a6339" stroke-width="10.5" stroke-linecap="round" /><path d="M46.2 107 V 120" stroke="#bd8250" stroke-width="1.5" stroke-linecap="round" /><path d="M39.9 106 V 117" stroke="#7a4827" stroke-width="3" stroke-linecap="round" /><g class="tip"><path d="M37 124 q 1 -2.6 3.2 -1.8 q 1.4 -2 3.6 -0.4 q 2 -1.2 3.4 0.2 q 2 0.4 1.6 2.6 z" fill="#f5e6cb" /><path d="M36.4 131.8 C 36 126.8, 38.6 123.8, 43 123.8 C 47.4 123.8, 50 126.8, 49.6 131.8 C 47.4 132.6, 38.6 132.6, 36.4 131.8 Z" fill="#4a2e1c" /><path d="M43 124.6 V 131.8" stroke="#2c1a0f" stroke-width="0.8" /><path d="M38.6 127.2 Q 39.6 125.4 41.6 125.1" stroke="#7a5238" stroke-width="1" fill="none" stroke-linecap="round" /></g></g></g>
-            <!-- a second copy of each front leg behind the body, shown while that leg is on the far side in a turn -->
-            <g class="arm-l-b" style="display:none"><path d="M35 72 L 24.5 91" stroke="#9a6339" stroke-width="9" stroke-linecap="round" /><path d="M35.7 76.1 L 28.4 89.4" stroke="#7a4827" stroke-width="3" stroke-linecap="round" /><path d="M31.3 73.7 L 25.6 84" stroke="#bd8250" stroke-width="1.5" stroke-linecap="round" /><g class="tip"><g transform="translate(24.6 90.4) rotate(28)"><path d="M-5 0.2 q 1 -2.4 3.2 -1.6 q 1.4 -2 3.6 -0.4 q 2.2 -0.8 3 1.4 q 0.6 2.4 -1.6 3 q -4.2 1.2 -7.4 0 q -1.6 -0.8 -0.8 -2.4 z" fill="#f5e6cb" /><path d="M-3.6 2.4 q 3.6 1 6.6 0" stroke="#e0c49a" stroke-width="0.9" fill="none" stroke-linecap="round" /></g><g transform="translate(22.5 95) rotate(28)"><path d="M-5 -1.9 C -5 -3.7, -2.8 -4.5, 0 -4.5 C 2.8 -4.5, 5 -3.7, 5 -1.9 L 4.8 1.3 C 4.6 3.7, 2.4 4.5, 0 4.5 C -2.4 4.5, -4.6 3.7, -4.8 1.3 Z" fill="#4a2e1c" /><path d="M0 -2.7 V 4.1" stroke="#2c1a0f" stroke-width="0.8" /><path d="M-3.6 -1.9 Q -2.4 -3.3 -0.6 -3.3" stroke="#7a5238" stroke-width="1" fill="none" stroke-linecap="round" /></g></g></g>
-            <g class="arm-r-b" style="display:none"><g transform="matrix(-1 0 0 1 100 0)"><path d="M35 72 L 24.5 91" stroke="#9a6339" stroke-width="9" stroke-linecap="round" /><path d="M35.7 76.1 L 28.4 89.4" stroke="#bd8250" stroke-width="1.5" stroke-linecap="round" /><path d="M31.3 73.7 L 25.6 84" stroke="#7a4827" stroke-width="3" stroke-linecap="round" /><g class="tip"><g transform="translate(24.6 90.4) rotate(28)"><path d="M-5 0.2 q 1 -2.4 3.2 -1.6 q 1.4 -2 3.6 -0.4 q 2.2 -0.8 3 1.4 q 0.6 2.4 -1.6 3 q -4.2 1.2 -7.4 0 q -1.6 -0.8 -0.8 -2.4 z" fill="#f5e6cb" /><path d="M-3.6 2.4 q 3.6 1 6.6 0" stroke="#e0c49a" stroke-width="0.9" fill="none" stroke-linecap="round" /></g><g transform="translate(22.5 95) rotate(28)"><path d="M-5 -1.9 C -5 -3.7, -2.8 -4.5, 0 -4.5 C 2.8 -4.5, 5 -3.7, 5 -1.9 L 4.8 1.3 C 4.6 3.7, 2.4 4.5, 0 4.5 C -2.4 4.5, -4.6 3.7, -4.8 1.3 Z" fill="#4a2e1c" /><path d="M0 -2.7 V 4.1" stroke="#2c1a0f" stroke-width="0.8" /><path d="M-3.6 -1.9 Q -2.4 -3.3 -0.6 -3.3" stroke="#7a5238" stroke-width="1" fill="none" stroke-linecap="round" /></g></g></g></g>
+            <!-- the hind legs, and the copy of each front leg that shows behind the body in a turn: built by the script -->
+            <g class="limbs-back"></g>
             <!-- body, and the pale belly with a tuft of chest fur; the belly slides round as they turn -->
             <g class="fx-body">
-              <g clip-path="url(#dz-body-clip)"><use href="#dz-body" fill="#8a5631" /><use href="#dz-body" fill="#a8703f" transform="translate(-4 -3)" /><ellipse cx="39.5" cy="75" rx="5.5" ry="9.5" fill="#c68d57" opacity="0.6" transform="rotate(24 39.5 75)" /></g>
+              <g clip-path="url(#dz-body-clip)"><use href="#dz-body" fill="#8a5631" /><use href="#dz-body" fill="#a8703f" transform="translate(-4 -3)" /><ellipse cx="36.5" cy="75" rx="5.5" ry="9.5" fill="#c68d57" opacity="0.6" transform="rotate(24 36.5 75)" /></g>
               <g clip-path="url(#dz-body-clip)"><g class="fx-belly">
-                <g clip-path="url(#dz-belly-clip)"><use href="#dz-belly" fill="#e0c49a" /><use href="#dz-belly" fill="#f5e6cb" transform="translate(-2.6 -2.6)" /><ellipse cx="44.6" cy="84" rx="3.6" ry="6" fill="#fffaf0" opacity="0.85" transform="rotate(14 44.6 84)" /></g>
+                <g clip-path="url(#dz-belly-clip)"><use href="#dz-belly" fill="#e0c49a" /><use href="#dz-belly" fill="#f5e6cb" transform="translate(-2.6 -2.6)" /><ellipse cx="44.6" cy="85" rx="3.6" ry="6" fill="#fffaf0" opacity="0.85" transform="rotate(14 44.6 85)" /></g>
                 <path d="M41 69 Q 42.6 76.5 45.2 72.4 Q 47.4 79.4 50 73.4 Q 52.6 79.4 54.8 72.4 Q 57.4 76.5 59 69 Z" fill="#fffaf0" />
               </g></g>
             </g>
             <!-- seen from behind: the line of the back and a fluffy tail -->
             <path class="fx-spine" style="display:none" d="M50 72 C 49.4 82, 49.4 90, 50 97" stroke="#8a5631" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4" />
-            <g class="fx-tail" style="display:none"><g><ellipse cx="51.4" cy="107.4" rx="7.4" ry="6.6" fill="#000" opacity="0.16" /><g clip-path="url(#dz-tail-clip)"><use href="#dz-tail" fill="#d6c2a2" /><use href="#dz-tail" fill="#f8f0e2" transform="translate(-1.7 -1.7)" /><ellipse cx="47.6" cy="102.6" rx="2.6" ry="1.7" fill="#fff" transform="rotate(-25 47.6 102.6)" /><path d="M49 106 q 1.4 1.6 3.4 0.6 M46.6 108 q 0.8 1 2 0.8" stroke="#d6c2a2" stroke-width="0.8" fill="none" stroke-linecap="round" /></g></g></g>
+            <g class="fx-tail" style="display:none"><g transform="translate(0 6)"><ellipse cx="51.4" cy="107.4" rx="7.4" ry="6.6" fill="#000" opacity="0.16" /><g clip-path="url(#dz-tail-clip)"><use href="#dz-tail" fill="#d6c2a2" /><use href="#dz-tail" fill="#f8f0e2" transform="translate(-1.7 -1.7)" /><ellipse cx="47.6" cy="102.6" rx="2.6" ry="1.7" fill="#fff" transform="rotate(-25 47.6 102.6)" /><path d="M49 106 q 1.4 1.6 3.4 0.6 M46.6 108 q 0.8 1 2 0.8" stroke="#d6c2a2" stroke-width="0.8" fill="none" stroke-linecap="round" /></g></g></g>
+            <!-- the scarf: a cowl that follows the slope of the shoulders, with a little shade under its lower edge -->
             <g>
-              <path d="M33 61.5 Q 50 70 67 61.5 L 67 69 Q 50 77.5 33 69 Z" fill="var(--scarf)" />
-              <path d="M33 61.5 Q 50 70 67 61.5 L 67 63.2 Q 50 71.7 33 63.2 Z" fill="#fff" opacity="0.25" />
-              <path d="M33 67.2 Q 50 75.7 67 67.2 L 67 69 Q 50 77.5 33 69 Z" fill="#000" opacity="0.2" />
-              <path d="M36 64.8 v 4.4 M39.5 66.2 v 4.4 M43 67.2 v 4.4 M46.5 67.9 v 4.4 M50 68.1 v 4.4 M53.5 67.9 v 4.4 M57 67.2 v 4.4 M60.5 66.2 v 4.4 M64 64.8 v 4.4" stroke="#000" stroke-width="0.6" opacity="0.12" />
+              <g clip-path="url(#dz-body-clip)"><path d="M27.2 69.6 Q 50 81.8 72.8 69.6 L 72.8 72.4 Q 50 84.8 27.2 72.4 Z" fill="#000" opacity="0.2" /></g>
+              <path d="M36.5 58.5 Q 50 64.5 63.5 58.5 C 68 60, 71.6 64.5, 72.8 69.2 Q 50 81.4 27.2 69.2 C 28.4 64.5, 32 60, 36.5 58.5 Z" fill="var(--scarf)" />
+              <path d="M36.5 58.5 Q 50 64.5 63.5 58.5 C 65.4 59.2, 67 60.4, 68.4 61.8 Q 50 70 31.6 61.8 C 33 60.4, 34.6 59.2, 36.5 58.5 Z" fill="#fff" opacity="0.22" />
+              <path d="M28.3 66.2 Q 50 78 71.7 66.2 C 72.2 67.2, 72.5 68.2, 72.8 69.2 Q 50 81.4 27.2 69.2 C 27.5 68.2, 27.8 67.2, 28.3 66.2 Z" fill="#000" opacity="0.2" />
+              <path d="M32 63.6 l -0.9 4.6 M36 65.6 l -0.6 4.8 M40.4 67.2 l -0.4 5 M45.1 68.3 l -0.2 5.2 M50 68.7 v 5.3 M54.9 68.3 l 0.2 5.2 M59.6 67.2 l 0.4 5 M64 65.6 l 0.6 4.8 M68 63.6 l 0.9 4.6" stroke="#000" stroke-width="0.6" opacity="0.13" />
             </g>
-            <g class="fx-knot" style="display:none">
+            <g class="fx-knot" style="display:none"><g transform="translate(0 4.5)">
               <path d="M47 70.5 L 42.6 86 L 48.4 84 L 50 72 Z M53 70.5 L 57.8 85.4 L 52 84 L 50.4 72 Z" fill="var(--scarf)" />
               <path d="M47 70.5 L 42.6 86 L 44.4 85.4 L 48.6 71 Z M53 70.5 L 57.8 85.4 L 56 84.9 L 51.6 71 Z" fill="#000" opacity="0.18" />
               <ellipse cx="50" cy="71.4" rx="3.6" ry="2.8" fill="var(--scarf)" />
               <ellipse cx="50.6" cy="72.2" rx="3" ry="1.8" fill="#000" opacity="0.18" />
-            </g>
-            <g class="fx-send"><g>
+            </g></g>
+            <g class="fx-send"><g transform="translate(0.5 5)">
               <path d="M58 68 L 64.2 83.6 L 56.8 82.8 L 53 70 Z" fill="var(--scarf)" />
               <path d="M55.2 74.5 L 61.4 76.3 M56.4 78.6 L 62.8 80" stroke="#fff" stroke-width="0.9" opacity="0.3" />
               <path d="M58 68 L 64.2 83.6 L 62.4 83.4 L 56.4 68.7 Z" fill="#000" opacity="0.18" />
               <path d="M57.4 83 l -0.5 3 M59.2 83.2 l -0.2 3 M61 83.4 l 0.1 3 M62.8 83.5 l 0.4 2.8" stroke="var(--scarf)" stroke-width="1.1" stroke-linecap="round" />
             </g></g>
-            <g class="fx-bell"><g transform="translate(50 74)"><circle r="3.9" fill="#f5c542" stroke="#9a7012" stroke-width="0.7" /><path d="M-2.6 2.1 A 3.9 3.9 0 0 0 3.4 1.9 A 4.6 4.6 0 0 1 -2.6 2.1 Z" fill="#b8891a" opacity="0.8" /><path d="M-3 1.1 H 3" stroke="#7a560c" stroke-width="0.7" /><circle cy="2.4" r="0.9" fill="#5e420a" /><ellipse cx="-1.4" cy="-1.5" rx="1.3" ry="0.9" fill="#fff8d6" /></g></g>
-            <!-- front legs -->
-            <g class="arm-l"><path d="M35 72 L 24.5 91" stroke="#9a6339" stroke-width="9" stroke-linecap="round" /><path d="M35.7 76.1 L 28.4 89.4" stroke="#7a4827" stroke-width="3" stroke-linecap="round" /><path d="M31.3 73.7 L 25.6 84" stroke="#bd8250" stroke-width="1.5" stroke-linecap="round" /><g class="tip"><g transform="translate(24.6 90.4) rotate(28)"><path d="M-5 0.2 q 1 -2.4 3.2 -1.6 q 1.4 -2 3.6 -0.4 q 2.2 -0.8 3 1.4 q 0.6 2.4 -1.6 3 q -4.2 1.2 -7.4 0 q -1.6 -0.8 -0.8 -2.4 z" fill="#f5e6cb" /><path d="M-3.6 2.4 q 3.6 1 6.6 0" stroke="#e0c49a" stroke-width="0.9" fill="none" stroke-linecap="round" /></g><g transform="translate(22.5 95) rotate(28)"><path d="M-5 -1.9 C -5 -3.7, -2.8 -4.5, 0 -4.5 C 2.8 -4.5, 5 -3.7, 5 -1.9 L 4.8 1.3 C 4.6 3.7, 2.4 4.5, 0 4.5 C -2.4 4.5, -4.6 3.7, -4.8 1.3 Z" fill="#4a2e1c" /><path d="M0 -2.7 V 4.1" stroke="#2c1a0f" stroke-width="0.8" /><path d="M-3.6 -1.9 Q -2.4 -3.3 -0.6 -3.3" stroke="#7a5238" stroke-width="1" fill="none" stroke-linecap="round" /></g></g></g>
-            <g class="arm-r"><g transform="matrix(-1 0 0 1 100 0)"><path d="M35 72 L 24.5 91" stroke="#9a6339" stroke-width="9" stroke-linecap="round" /><path d="M35.7 76.1 L 28.4 89.4" stroke="#bd8250" stroke-width="1.5" stroke-linecap="round" /><path d="M31.3 73.7 L 25.6 84" stroke="#7a4827" stroke-width="3" stroke-linecap="round" /><g class="tip"><g transform="translate(24.6 90.4) rotate(28)"><path d="M-5 0.2 q 1 -2.4 3.2 -1.6 q 1.4 -2 3.6 -0.4 q 2.2 -0.8 3 1.4 q 0.6 2.4 -1.6 3 q -4.2 1.2 -7.4 0 q -1.6 -0.8 -0.8 -2.4 z" fill="#f5e6cb" /><path d="M-3.6 2.4 q 3.6 1 6.6 0" stroke="#e0c49a" stroke-width="0.9" fill="none" stroke-linecap="round" /></g><g transform="translate(22.5 95) rotate(28)"><path d="M-5 -1.9 C -5 -3.7, -2.8 -4.5, 0 -4.5 C 2.8 -4.5, 5 -3.7, 5 -1.9 L 4.8 1.3 C 4.6 3.7, 2.4 4.5, 0 4.5 C -2.4 4.5, -4.6 3.7, -4.8 1.3 Z" fill="#4a2e1c" /><path d="M0 -2.7 V 4.1" stroke="#2c1a0f" stroke-width="0.8" /><path d="M-3.6 -1.9 Q -2.4 -3.3 -0.6 -3.3" stroke="#7a5238" stroke-width="1" fill="none" stroke-linecap="round" /></g></g></g></g>
+            <g class="fx-bell"><g transform="translate(50 78.4)"><circle r="3.9" fill="#f5c542" stroke="#9a7012" stroke-width="0.7" /><path d="M-2.6 2.1 A 3.9 3.9 0 0 0 3.4 1.9 A 4.6 4.6 0 0 1 -2.6 2.1 Z" fill="#b8891a" opacity="0.8" /><path d="M-3 1.1 H 3" stroke="#7a560c" stroke-width="0.7" /><circle cy="2.4" r="0.9" fill="#5e420a" /><ellipse cx="-1.4" cy="-1.5" rx="1.3" ry="0.9" fill="#fff8d6" /></g></g>
+            <!-- the front legs, in mittens the colour of the scarf: built by the script -->
+            <g class="limbs-front"></g>
             <!-- head -->
             <g class="head">
               <g class="fx-ant-l"><g fill="none" stroke-linecap="round"><g stroke="#a17642" transform="translate(0.8 0.7)"><path d="M43.5 31 C 42.5 25, 40 19, 35.5 10" stroke-width="3.8" /><path d="M40.7 21.6 C 38 20.6, 35.4 19.4, 32.6 16.4 M38.3 15.8 C 39.5 13.4, 40.3 11.2, 40.4 8.4 M42.6 26.4 C 40.8 26.4, 39 26, 37.4 25" stroke-width="2.7" /></g><g stroke="#c79a63"><path d="M43.5 31 C 42.5 25, 40 19, 35.5 10" stroke-width="3.8" /><path d="M40.7 21.6 C 38 20.6, 35.4 19.4, 32.6 16.4 M38.3 15.8 C 39.5 13.4, 40.3 11.2, 40.4 8.4 M42.6 26.4 C 40.8 26.4, 39 26, 37.4 25" stroke-width="2.7" /></g><path d="M42.6 30 C 41.6 25, 39.4 19.6, 35.6 12" stroke="#e3c595" stroke-width="1" opacity="0.85" /></g></g>
@@ -1985,6 +2156,7 @@
         fireworks.start();
         confetti.party();
         if (window.reindeerParty) window.reindeerParty();
+        if (window.penguinParty) window.penguinParty();
       }
       // first tick once every part of the page has been set up
       setTimeout(tick, 0);
@@ -2364,7 +2536,7 @@
       /*
         During the Secret Santa draw each reindeer has its own state, so some can sit while others jump:
         'party' (jumping, drawn by the script), 'toSeat' (easing to standing still before sitting down),
-        'seated' (sitting nervously, posed by CSS), 'rising' (getting up, posed by CSS) and back to 'party'.
+        'seated' (sitting nervously, see stillPose), 'rising' (getting up again) and back to 'party'.
         Reindeer i wears, left to right: red, green, yellow, blue, purple, the same as the gift colours.
       */
       var seat = ['party', 'party', 'party', 'party', 'party'];
@@ -2457,11 +2629,16 @@
 
       function rest() {
         return { dx: 0, dy: 0, sx: 1, sy: 1, torso: 0, head: 0, headY: 0, armL: 0, armR: 0, legL: 0, legR: 0, shadow: 1, turn: 0,
-                 swingL: 0, swingR: 0, kickL: 0, kickR: 0 };
+                 swingL: 0, swingR: 0, kickL: 0, kickR: 0,
+                 elbowL: 0, elbowR: 0, twistL: 0, twistR: 0, kneeL: 0, kneeR: 0, kneeTwistL: 0, kneeTwistR: 0, squat: 0, air: 0 };
       }
 
       // armL / armR and legL / legR lift a limb out to the side; swingL / swingR and kickL / kickR swing it
       // forward (or, negative, back). turn is the way they face: 0 toward us, 90 to our right, 180 away.
+      // elbowL / elbowR and kneeL / kneeR fold the joint half way down a limb; twistL / twistR and kneeTwistL /
+      // kneeTwistR say which way it folds (an elbow: 0 forward, 90 out and up, -90 in across the body; a knee:
+      // 0 back, 90 inward). squat (0 to 1) folds both hind legs and lowers the body with them; the body always
+      // comes down far enough to keep a hoof on the ground unless air is 1 (off the ground, or sitting).
       // b = beats since the routine began; d = this reindeer (index, partner direction, slide distances)
       var MOVES = {
         // everyone hops on every beat; neighbours mirror each other
@@ -2551,7 +2728,7 @@
           p.torso = 5 * wave; p.head = -6 * wave + 8 * touch * side;
           return p;
         },
-        // rolling arms in front with a little hop; then a wind-up and a big star jump to finish
+        // rolling arms in front with a little hop; then a crouch, a big star jump, and a landing that sinks into the knees
         roll: function (b, d) {
           var p = rest(), local = mod(b, 8);
           if (local < 6) {
@@ -2560,33 +2737,39 @@
             p.torso = 4 * Math.sin(r / 2); p.head = 7 * Math.sin(r / 2 + 0.6);
             p.dy = -4 * hop(frac(b));
             p.headY = 1.5 * Math.abs(Math.sin(Math.PI * b));
-          } else if (local < 7) {
-            // wind up: front legs swing down and back, ready to jump
-            var c = smooth((local - 6) / 0.6);
-            p.armL = lerp(72, 6, c); p.armR = -p.armL; p.swingL = -30 * c; p.swingR = -30 * c; p.head = 6 * c;
+          } else if (local < 6.85) {
+            // crouch, front legs swinging down and back, then spring
+            var c = local < 6.7 ? smooth((local - 6) / 0.6) : 1 - smooth((local - 6.7) / 0.15), w = smooth((local - 6) / 0.6);
+            p.squat = 0.9 * c;
+            p.armL = lerp(72, 6, w); p.armR = -p.armL; p.swingL = p.swingR = -40 * w; p.elbowL = p.elbowR = 38 * w; p.head = 6 * c; p.headY = 2.5 * c;
+          } else if (local < 7.6) {
+            // a star in the air
+            var x = (local - 6.85) / 0.75, j = 4 * x * (1 - x), o = smooth(x / 0.3);
+            p.dy = -36 * j; p.shadow = 1 - 0.5 * j; p.air = smooth(x / 0.1) * (1 - smooth((x - 0.9) / 0.1));
+            p.armL = lerp(6, 150, o); p.armR = -p.armL; p.swingL = p.swingR = -40 * (1 - o); p.elbowL = p.elbowR = 38 * (1 - o);
+            p.legL = 30 * Math.sin(Math.PI * x); p.legR = -p.legL; p.head = -8 * j;
           } else {
-            var j = hop((local - 7) / 0.95);
-            p.dy = -34 * j; p.shadow = 1 - 0.5 * j;
-            p.sy = 1 + 0.05 * j; p.sx = 1 - 0.03 * j;
-            p.armL = lerp(20, 72, smooth((local - 7.6) / 0.4)) + 135 * Math.pow(j, 0.5); p.armR = -p.armL;
-            p.legL = 30 * j; p.legR = -30 * j; p.head = -8 * j;
+            // land, sink into the knees and come up again
+            var g = (local - 7.6) / 0.4;
+            p.squat = 0.7 * hop(g); p.headY = 2 * hop(g);
+            p.armL = lerp(150, 72, smooth(g)); p.armR = -p.armL;
           }
           return p;
         },
         // strike a pose every two beats, snapping from one to the next; no two neighbours pose alike
         vogue: function (b, d) {
           var POSES = [
-            { armL: 150, armR: -150, torso: 0, head: -6, legL: 0, legR: 0, dy: -3 },     // both arms up in a V
-            { armL: 8, armR: -160, torso: -8, head: 10, legL: 0, legR: -14, dy: 0 },    // point at the sky, the other hoof down
-            { armL: 62, armR: -62, torso: 6, head: -10, legL: 18, legR: 0, dy: 0 },     // arms out wide
-            { armL: 118, armR: -118, torso: 0, head: 0, legL: 14, legR: -14, dy: 0 },   // jazz hooves up, feet apart
-            { armL: 165, armR: -40, torso: 10, head: 14, legL: 0, legR: -20, dy: 0 }    // hoof behind the head, leaning
+            { armL: 150, armR: -150, head: -6, dy: -3, elbowL: 16, elbowR: 16, twistL: 90, twistR: 90 },                     // both arms up in a V
+            { armL: 14, armR: -160, torso: -8, head: 10, legR: -14, elbowL: 100, twistL: -88 },                              // point at the sky, the other mitten on the hip
+            { armL: 62, armR: -62, torso: 6, head: -10, legL: 18 },                                                          // arms out wide
+            { armL: 60, armR: -60, legL: 14, legR: -14, elbowL: 82, elbowR: 82, twistL: 90, twistR: 90, squat: 0.2 },        // mittens up either side of the head, knees bent
+            { armL: 100, armR: -14, torso: 10, head: 14, legR: -20, elbowL: 126, twistL: 90, elbowR: 100, twistR: -88 }      // a mitten behind the head, the other on the hip
           ];
           var seg = Math.floor(b / 2), f = mod(b, 2);
           var a = POSES[mod(d.i * 2 + seg, POSES.length)], z = POSES[mod(d.i * 2 + seg - 1, POSES.length)];
           var k = smooth(f / 0.3); // snap into the pose in the first part of the two beats, then hold
           var p = rest();
-          ['armL', 'armR', 'torso', 'head', 'legL', 'legR', 'dy'].forEach(function (key) { p[key] = lerp(z[key], a[key], k); });
+          ['armL', 'armR', 'torso', 'head', 'legL', 'legR', 'dy', 'elbowL', 'elbowR', 'twistL', 'twistR', 'squat'].forEach(function (key) { p[key] = lerp(z[key] || 0, a[key] || 0, k); });
           // a little bounce on the snap, and a nod on the held beat
           p.dy -= 6 * hop(f / 0.3) * (f < 0.3 ? 1 : 0);
           p.headY = f > 1 ? 1.5 * hop(f - 1) : 0;
@@ -2706,28 +2889,28 @@
           p.head = 5 * Math.sin(Math.PI * b);
           return p;
         },
-        // the robot: stiff positions held for half a beat each, snapping from one to the next
+        // the robot: stiff positions, elbows at right angles, held for half a beat each, snapping from one to the next
         robot: function (b, d) {
           var KEYS = [
-            { armL: 62, swingR: 88 },
-            { armL: 62, armR: -150, head: -10 },
-            { swingL: 88, armR: -62, turn: 22 },
-            { armL: 150, armR: -62, turn: 22, head: 12 },
-            { swingL: 88, swingR: 88 },
-            { armL: 62, armR: -62, turn: -22 },
-            { armL: 150, swingR: 88, turn: -22, head: -12 },
+            { armL: 62, elbowL: 90, twistL: 90 },
+            { armL: 62, elbowL: 90, twistL: 90, armR: -62, elbowR: 90, twistR: -90, head: -10 },
+            { armL: 62, elbowL: 90, twistL: -90, armR: -62, elbowR: 90, twistR: 90, turn: 22 },
+            { armL: 62, elbowL: 90, twistL: 90, armR: -62, elbowR: 90, twistR: 90, turn: 22, head: 12 },
+            { swingL: 80, swingR: 80 },
+            { elbowL: 90, elbowR: 90, turn: -22 },
+            { armL: 150, armR: 10, elbowR: 100, twistR: -85, turn: -22, head: -12 },
             { head: 12 }
           ];
           var half = b * 2, n = Math.floor(half), k = smooth(frac(half) / 0.25);
           var from = KEYS[mod(n - 1 + d.i, 8)], to = KEYS[mod(n + d.i, 8)], p = rest();
-          ['armL', 'armR', 'swingL', 'swingR', 'turn', 'head'].forEach(function (key) { p[key] = lerp(from[key] || 0, to[key] || 0, k); });
+          ['armL', 'armR', 'swingL', 'swingR', 'turn', 'head', 'elbowL', 'elbowR', 'twistL', 'twistR'].forEach(function (key) { p[key] = lerp(from[key] || 0, to[key] || 0, k); });
           p.dy = -2 * hop(frac(half) / 0.25) * (frac(half) < 0.25 ? 1 : 0);
           return p;
         },
         // skipping rope: front legs turning the rope at the sides, a hop on every beat and a high one on the fourth
         jumprope: function (b, d) {
           var p = rest(), f = frac(b), r = TAU * b, high = Math.floor(mod(b, 4)) === 3;
-          p.armL = 34 + 16 * Math.cos(r); p.armR = -34 - 16 * Math.cos(r);
+          p.armL = 12 + 14 * Math.cos(r); p.armR = -12 - 14 * Math.cos(r);
           p.swingL = 34 * Math.sin(r); p.swingR = 34 * Math.sin(r);
           p.dy = -(high ? 22 : 9) * hop(f / 0.9); p.shadow = 1 - (high ? 0.4 : 0.2) * hop(f / 0.9);
           if (high) { p.legL = 24 * hop(f / 0.9); p.legR = -p.legL; }
@@ -2737,13 +2920,13 @@
         // air guitar: one front leg out along the neck, the other strumming, head banging; then a windmill
         rock: function (b, d) {
           var p = rest(), local = mod(b, 8), beat = Math.abs(Math.sin(Math.PI * b));
-          p.turn = 20; p.torso = -6;
-          p.armL = 50; p.swingL = 28;
-          p.armR = 8; p.swingR = 55 + 24 * Math.sin(TAU * b * 2);
-          if (local >= 6 && local < 7.5) { p.swingR = 0; p.armR = -720 * (local - 6) / 1.5; } // two full circles
-          p.legL = 14; p.legR = -14;
-          p.head = 14 * beat - 4; p.headY = 3 * beat;
-          p.dy = -3 * hop(frac(b));
+          p.turn = 10; p.torso = -8 + 4 * beat;
+          p.armL = 66; p.swingL = 20;                                   // out along the neck of the guitar
+          p.armR = 34 + 24 * Math.sin(TAU * b * 2); p.swingR = 46;      // strumming across the belly
+          if (local >= 6 && local < 7.5) p.armR = 34 - 720 * (local - 6) / 1.5;      // two full circles, back to the strings
+          p.legL = 16; p.legR = -16;
+          p.head = 18 * beat - 6; p.headY = 4 * beat;
+          p.dy = -5 * hop(frac(b));
           return p;
         },
         // a pirouette: front legs in a ring overhead, one hind leg lifted, two slow turns; neighbours turn opposite ways
@@ -2759,10 +2942,10 @@
         // skiing: poles held back, leaning and carving from one side to the other, a little jump at each change of edge
         ski: function (b, d) {
           var p = rest(), s = Math.sin(Math.PI * b / 2), c = Math.cos(Math.PI * b / 2);
-          p.turn = 32 * s; p.dx = 10 * s; p.torso = 9 * s; p.head = -7 * s;
-          p.swingL = -40; p.swingR = -40; p.armL = 8; p.armR = -8;
-          p.legL = 6; p.legR = -6;
-          p.dy = -7 * Math.pow(Math.abs(c), 8);
+          p.turn = 44 * s; p.dx = 14 * s; p.torso = 13 * s; p.head = -9 * s;
+          p.swingL = -40; p.swingR = -40; p.armL = 22 - 12 * s; p.armR = -22 - 12 * s; // poles out to the sides and back
+          p.legL = 8; p.legR = -8;
+          p.dy = -9 * Math.pow(Math.abs(c), 8);
           return p;
         },
         // jumping jacks: front and hind legs out and back in on every beat
@@ -2774,26 +2957,32 @@
           p.head = 3 * Math.sin(TAU * b);
           return p;
         },
-        // the can-can: hooves on hips, a high kick straight at us with one hind leg, then the other
+        // the can-can: hooves on hips, a high kick with one hind leg, then the other, turning a little into each
+        // (a kick straight at us would not show)
         cancan: function (b, d) {
           var p = rest(), m = mod(b, 2), kl = hop(m / 0.85), kr = hop((m - 1) / 0.85);
-          p.kickL = 82 * kl; p.kickR = 82 * kr;
-          p.dy = -5 * (kl + kr);
+          p.kickL = 85 * kl; p.kickR = 85 * kr;
+          p.turn = 42 * (kr - kl);
+          p.dy = -6 * (kl + kr);
           p.armL = 22 + 10 * Math.sin(TAU * b); p.armR = -22 + 10 * Math.sin(TAU * b);
           p.torso = 3 * (kr - kl); p.head = 7 * (kl - kr);
           return p;
         },
         // standing still, for the quiet before a song starts and after it ends
         still: function () { return rest(); },
-        // step to one side and touch, step back and touch, with a clap up at that side on two and on four
+        // step to one side and clap, step back and clap: the knees give on every beat, the trailing leg closes
+        // with a tap, and the mittens meet in front of the chest on two and on four
         step: function (b, d) {
-          var p = rest(), sw = Math.sin(Math.PI * (b + 0.5) / 2), f = frac(b);
-          var clap = Math.pow((1 - Math.cos(Math.PI * b)) / 2, 6);
-          p.dx = 7 * sw; p.torso = 3 * sw; p.head = -5 * sw;
-          p.dy = -4 * hop(f);
-          // both front hooves swing up to the side they have stepped to, and clap there
-          if (sw > 0) { p.armR = lerp(-30, -118, clap); p.armL = lerp(30, -62, clap); p.swingL = 45 * clap; p.legL = 12 * clap; }
-          else { p.armL = lerp(30, 118, clap); p.armR = lerp(-30, 62, clap); p.swingR = 45 * clap; p.legR = -12 * clap; }
+          var p = rest(), sw = Math.sin(Math.PI * (b + 0.5) / 2);
+          var clap = Math.pow((1 - Math.cos(Math.PI * b)) / 2, 4);
+          p.dx = 8 * sw; p.torso = 3 * sw; p.head = -5 * sw;
+          p.squat = 0.2 * Math.pow(Math.abs(Math.cos(Math.PI * b)), 2);
+          if (sw > 0) { p.kickL = 24 * clap; p.kneeL = 52 * clap; } else { p.kickR = 24 * clap; p.kneeR = 52 * clap; }
+          p.armL = lerp(16, -4, clap); p.armR = -p.armL;
+          p.swingL = p.swingR = lerp(16, 30, clap);
+          p.elbowL = p.elbowR = lerp(92, 110, clap);
+          p.twistL = p.twistR = lerp(40, -80, clap);
+          p.headY = 1.5 * clap;
           return p;
         },
         // easy swing: swaying from side to side, a hoof clicked up by the shoulder on two, the other on four
@@ -2808,43 +2997,48 @@
           p.legL = 5; p.legR = -5;
           return p;
         },
-        // marching on the spot, knees up, front legs swinging; the one in the middle pumps the baton
+        // a parade: turned most of the way side-on, the knee coming up with the shin hanging from it, bent front
+        // legs pumping the other way; the one in the middle pumps the baton
         march: function (b, d) {
           var p = rest(), s = Math.sin(Math.PI * b), sharp = (s < 0 ? -1 : 1) * Math.pow(Math.abs(s), 0.6);
-          p.kickL = 52 * Math.max(0, sharp); p.kickR = 52 * Math.max(0, -sharp);
-          p.swingL = -32 * sharp; p.swingR = 32 * sharp;
-          p.armL = 6; p.armR = -6;
-          p.dy = -3 * Math.abs(s); p.torso = 1.5 * s;
-          if (d.role === 'solo') { p.swingR = 0; p.armR = -158 + 34 * Math.abs(s); }
+          var up = Math.max(0, sharp), dn = Math.max(0, -sharp), soft = 1 - Math.abs(s);
+          p.turn = 60;
+          p.kickL = 74 * up + 5 * soft; p.kneeL = 92 * up + 12 * soft;
+          p.kickR = 74 * dn + 5 * soft; p.kneeR = 92 * dn + 12 * soft;
+          p.armL = -18; p.armR = 18;
+          p.swingL = -40 * sharp; p.swingR = 40 * sharp;
+          p.elbowL = 62 + 28 * dn; p.elbowR = 62 + 28 * up;
+          p.dy = -2 * Math.abs(s); p.headY = 1.2 * soft;
+          if (d.role === 'solo') { p.swingL = 0; p.elbowL = 0; p.armL = 150 - 34 * Math.abs(s); }
           return p;
         },
-        // the same march, beating a drum in front: two strokes to the beat, one hoof and then the other
+        // the same march, beating a drum in front: two strokes to the beat, one forearm and then the other
         drum: function (b, d) {
           var p = MOVES.march(b, d), r = Math.sin(TAU * b);
-          p.kickL *= 0.5; p.kickR *= 0.5;
-          p.armL = 14; p.armR = -14;
-          p.swingL = 52 + 22 * r; p.swingR = 52 - 22 * r;
-          p.head = 5 * Math.sin(Math.PI * b); p.headY = 1.5 * Math.abs(r);
+          p.turn = 52;
+          p.kickL *= 0.45; p.kickR *= 0.45; p.kneeL *= 0.45; p.kneeR *= 0.45;
+          p.armL = -12; p.armR = 12; p.swingL = p.swingR = 22;
+          p.elbowL = 78 + 26 * r; p.elbowR = 78 - 26 * r;
+          p.head = 6 * Math.sin(Math.PI * b); p.headY = 2 * Math.abs(r);
           return p;
         },
-        // ringing handbells held up at the sides: one rings on each beat, turn about, hardest on the first of the bar
+        // ringing a handbell in each hoof: one swings down on the beat as the other goes up, turn about,
+        // with a bigger hop on the first beat of the bar; neighbours start on opposite hooves
         bells: function (b, d) {
-          var p = rest(), n = Math.floor(b), f = frac(b), ring = hit(f) * (mod(n, BAR) === 0 ? 1 : 0.55);
-          var right = mod(n + d.i, 2) === 0;
-          p.armL = 112; p.armR = -112;
-          if (right) { p.armR = -112 + 52 * ring; p.swingR = 50 * ring; }
-          else { p.armL = 112 - 52 * ring; p.swingL = 50 * ring; }
-          p.dy = -5 * hop(f) * (mod(n, BAR) === 0 ? 1 : 0.5);
-          p.torso = (right ? -4 : 4) * ring; p.head = (right ? 8 : -8) * ring;
+          var p = rest(), n = Math.floor(b), f = frac(b), c = Math.cos(Math.PI * b) * (d.i % 2 ? -1 : 1);
+          var ding = (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), 0.6); // 1 = the right bell is down, -1 = the left
+          p.armR = -(96 - 38 * ding); p.armL = 96 + 38 * ding;
+          p.dy = -(mod(n, BAR) === 0 ? 9 : 4) * hop(f);
+          p.torso = -5 * ding; p.head = 8 * ding; p.dx = 3 * ding;
           return p;
         },
         // driving the sleigh: reins out in front, bumping along, leaning into one bend and then the other
         sleigh: function (b, d) {
           var p = rest(), f = frac(b), bend = Math.sin(Math.PI * b / 4), tug = Math.sin(TAU * b);
-          p.turn = 24 * bend; p.torso = 6 * bend; p.head = -5 * bend; p.dx = 5 * bend;
-          p.swingL = 62 + 10 * tug; p.swingR = 62 - 10 * tug; p.armL = 14; p.armR = -14;
-          p.dy = -6 * hop(f); p.shadow = 1 - 0.15 * hop(f);
-          p.legL = 6; p.legR = -6;
+          // side-on, so the reins held out in front can be seen; leaning back and forward with the bends
+          p.turn = 62 + 14 * bend; p.torso = -6 * bend; p.head = 5 * bend; p.dx = 6 * bend;
+          p.swingL = 70 + 14 * tug; p.swingR = 70 - 14 * tug; p.armL = 8; p.armR = -8;
+          p.dy = -7 * hop(f); p.shadow = 1 - 0.15 * hop(f);
           return p;
         },
         // rock and roll: kick and step; partners swing out from each other and back, the near hooves joined
@@ -2876,9 +3070,10 @@
             p.dy = -2 * hop(f); p.head = 5 * Math.sin(Math.PI * b);
             return p;
           }
-          p.swingL = 58; p.swingR = 58; p.armL = 10; p.armR = -10;
-          p.dx = 4 * sw; p.torso = 4 * sw; p.head = -6 * sw;
-          p.dy = -1.5 * hop(f);
+          // both hooves together in front of the chest, as if round a song sheet
+          p.armL = -26; p.armR = 26; p.swingL = 62; p.swingR = 62;
+          p.dx = 8 * sw; p.torso = 6 * sw; p.head = -9 * sw; p.headY = -1.5 * hop(f);
+          p.dy = -3 * hop(f);
           return p;
         },
         // calypso: maracas shaken up by the ears, hips swinging, a step to each side
@@ -2912,10 +3107,10 @@
         pony: function (b, d) {
           var p = rest(), side = Math.floor(mod(b, 2)) === 0 ? 1 : -1, f = frac(b), go = side * (2 * smooth(f / 0.35) - 1);
           var bob = Math.abs(Math.sin(TAU * f)), paw = Math.sin(TAU * b);
-          p.dx = 5 * go; p.torso = 4 * go; p.head = -5 * go;
-          p.dy = -5 * bob;
-          if (side > 0) p.kickL = 30 * bob; else p.kickR = 30 * bob;
-          p.swingL = 46 + 20 * paw; p.swingR = 46 - 20 * paw; p.armL = 12; p.armR = -12;
+          p.dx = 11 * go; p.torso = 5 * go; p.head = -7 * go;
+          p.dy = -9 * bob; p.shadow = 1 - 0.2 * bob;
+          if (side > 0) p.legR = -20 * bob; else p.legL = 20 * bob; // the trailing hind leg flicks out
+          p.armL = 34 + 30 * paw; p.armR = -34 + 30 * paw;           // one front hoof up as the other goes down
           return p;
         },
         // snow coming down: front legs reach up and flutter slowly to the ground, one reindeer after another
@@ -2960,7 +3155,7 @@
         stuck: function (b, d) {
           var p = rest(), bar = b / BAR, wr = Math.sin(Math.PI * b), f = frac(b);
           var sneeze = mod(Math.floor(bar), 4) === 3 ? hop(frac(bar) / 0.9) : 0;
-          p.armL = 172 - 62 * sneeze; p.armR = -p.armL;
+          p.armL = 134 + 9 * wr * (1 - sneeze) - 44 * sneeze; p.armR = -134 + 9 * wr * (1 - sneeze) + 44 * sneeze;
           p.torso = 6 * wr * (1 - sneeze); p.dx = 2.5 * wr; p.head = -7 * wr * (1 - sneeze) - 10 * sneeze;
           p.legL = 14 * Math.max(0, wr) + 16 * sneeze; p.legR = -14 * Math.max(0, -wr) - 16 * sneeze;
           p.dy = -2 * hop(f) * (1 - sneeze) - 22 * sneeze; p.shadow = 1 - 0.35 * sneeze;
@@ -2969,28 +3164,31 @@
         // prancing like a reindeer in harness: knees high, front hooves pawing the air, head tossing
         prance: function (b, d) {
           var p = rest(), s = Math.sin(Math.PI * b);
-          p.kickL = 64 * Math.max(0, s); p.kickR = 64 * Math.max(0, -s);
-          p.swingL = 50 + 28 * s; p.swingR = 50 - 28 * s; p.armL = 12; p.armR = -12;
-          p.dy = -9 * Math.abs(s); p.shadow = 1 - 0.2 * Math.abs(s);
-          p.head = 9 * Math.sin(Math.PI * b / 2); p.headY = -1.5 * Math.abs(s);
-          p.turn = 16 * Math.sin(Math.PI * b / 4);
+          // side-on for four beats one way, then the other, so the high knees and pawing hooves can be seen
+          var face = Math.max(-1, Math.min(1, 2.6 * Math.sin(Math.PI * b / 4)));
+          p.turn = 62 * (face < 0 ? -1 : 1) * smooth(Math.abs(face));
+          p.kickL = 66 * Math.max(0, s); p.kickR = 66 * Math.max(0, -s);
+          p.swingL = 54 + 30 * s; p.swingR = 54 - 30 * s; p.armL = 8; p.armR = -8;
+          p.dy = -10 * Math.abs(s); p.shadow = 1 - 0.2 * Math.abs(s);
+          p.head = 8 * Math.sin(Math.PI * b / 2); p.headY = -1.5 * Math.abs(s);
           return p;
         },
         /* ---- for the songs in three: one sway or one figure to the bar, down on the first beat and up on the other two ---- */
         // a waltz in hold: partners close together, swaying a bar to each side; the odd one out waltzes round alone
         waltz: function (b, d) {
           var p = rest(), sw = Math.sin(Math.PI * b / 3);
-          p.dy = -4 * rise(b);
+          p.dy = -7 * rise(b);
           if (d.role === 'solo') {
             var x = clamp01((mod(b, 12) - 0.5) / 11);
             p.turn = x >= 1 ? 0 : 360 * smooth(x);
             p.swingL = 55; p.swingR = 55; p.armL = 34; p.armR = -34;
-            p.dx = 4 * sw;
+            p.dx = 9 * sw;
             return p;
           }
-          p.dx = d.px * 0.75 + 5 * sw;
-          p.turn = d.dir * 18 + 10 * sw;
-          p.torso = d.dir * 4 + 3 * sw; p.head = -d.dir * 6 + 3 * sw;
+          p.dx = d.px * 0.75 + 10 * sw;
+          p.turn = d.dir * 18 + 14 * sw;
+          p.torso = d.dir * 4 + 5 * sw; p.head = -d.dir * 6 + 5 * sw;
+          p.legL = 9 * Math.max(0, -sw); p.legR = -9 * Math.max(0, sw);
           if (d.role === 'lead-r') { p.armR = -82; p.armL = 30; p.swingL = 52; }
           else { p.armL = 82; p.armR = -30; p.swingR = 52; }
           return p;
@@ -3027,6 +3225,242 @@
         }
       };
       /*
+        Knees and elbows. The routines above say where each limb points; this second pass folds the joints:
+        knees that give on a landing, a squat before a jump, a shin that hangs from a lifted knee, forearms that
+        meet in a clap or rest on a hip. Each entry gets the pose its routine has just made, and adds to it.
+      */
+      // how far the knees give around a landing on the beat: 1 as the hooves touch down, gone a fifth of a beat either side
+      function give(f) { return Math.pow(Math.max(0, 1 - f / 0.2), 2) + Math.pow(Math.max(0, (f - 0.8) / 0.2), 2); }
+      // both sides alike
+      function both(p, key, v) { p[key + 'L'] = v; p[key + 'R'] = v; }
+      // both front legs alike: how far out, how far forward, the elbow, and which way it folds
+      function arms(p, out, fwd, elbow, twist) { p.armL = out; p.armR = -out; both(p, 'swing', fwd); both(p, 'elbow', elbow); both(p, 'twist', twist); }
+      // one hind leg folded under as in a squat (s = 0 to 1), leaving the other free
+      function fold(p, L, s) { p['leg' + L] += (L === 'L' ? 30 : -30) * s; p['kick' + L] += 26 * s; p['knee' + L] += 80 * s; p['kneeTwist' + L] = 62; }
+      // a mitten resting on the hip
+      function onHip(p, L) { p['arm' + L] = L === 'L' ? 14 : -14; p['swing' + L] = 0; p['elbow' + L] = 100; p['twist' + L] = -88; }
+      // a hind leg stepping: the knee lifts and the shin hangs from it
+      function stepLeg(p, L, lift, knee) { p['kick' + L] += lift; p['knee' + L] += knee; }
+
+      var BENDS = {
+        bounce: function (p, b) { p.squat = 0.26 * give(frac(b)); both(p, 'elbow', 22); },
+        pairs: function (p, b, d) {
+          if (d.role === 'solo') {
+            // raising the roof: forearms pushing up
+            var push = (1 + Math.cos(TAU * b)) / 2;
+            p.armL = 104; p.armR = -104; both(p, 'elbow', 22 + 58 * (1 - push)); both(p, 'twist', 90);
+            return;
+          }
+          var w = (1 + Math.cos(Math.PI * b)) / 2, c = 1 - w; // c = 1 at the clap: mittens together in front of the chest
+          if (d.role === 'lead-r') { p.armR = lerp(4, -78, w); p.armL = lerp(-4, 25, w); }
+          else { p.armL = lerp(-4, 78, w); p.armR = lerp(4, -25, w); }
+          both(p, 'swing', 30 * c); both(p, 'elbow', 110 * c); both(p, 'twist', -80);
+          p.squat = 0.14 * c;
+        },
+        wave: function (p, b, d) {
+          // a crouch before each jump and a landing that sinks
+          var local = mod(b - 0.5 * (d.i + 1), 4), u = local / 1.2;
+          if (u < 1) p.squat = 0.6 * (1 - smooth(u / 0.12));
+          else if (local < 1.6) p.squat = 0.5 * hop((local - 1.2) / 0.4);
+          else if (local > 3.6) p.squat = 0.6 * smooth((local - 3.6) / 0.4);
+        },
+        disco: function (p, b) { onHip(p, 'L'); p.squat = 0.1 + 0.1 * Math.pow(Math.cos(Math.PI * b), 2); },
+        kickline: function (p, b) {
+          // the standing leg gives a little under each kick
+          var m = mod(b, 2), kl = hop(m / 0.9), kr = hop((m - 1) / 0.9);
+          stepLeg(p, 'R', 5 * kl, 13 * kl); stepLeg(p, 'L', 5 * kr, 13 * kr);
+        },
+        spin: function (p, b, d) {
+          var local = mod(b - (d.i % 2 ? 2 : 0), 4);
+          if (local >= 2 && local < 2.5) p.squat = 0.4 * hop((local - 2) / 0.5);
+          both(p, 'elbow', 18); both(p, 'twist', 90);
+        },
+        sway: function (p, b) {
+          var local = mod(b, 8), half = local < 4 ? local : local - 4, right = local < 4, f = frac(half), h = hop(f);
+          // three steps: the leading leg, the closing leg, the leading leg; then the touch with a soft knee
+          if (half < 3) stepLeg(p, (Math.floor(half) % 2 === 0) === right ? 'R' : 'L', 12 * h, 30 * h);
+          else stepLeg(p, right ? 'L' : 'R', 0, 22 * h);
+          both(p, 'elbow', 26); both(p, 'twist', 90);
+        },
+        roll: function (p, b) {
+          // forearms rolling round each other in front of the chest; down and back in the crouch, up in the jump
+          var local = mod(b, 8), r = TAU * b, w;
+          if (local < 6) { arms(p, 6, 30, 96, -75); p.elbowL += 24 * Math.sin(r); p.elbowR -= 24 * Math.sin(r); p.squat = 0.12 * give(frac(b)); }
+          else if (local < 6.85) { w = smooth((local - 6) / 0.6); arms(p, 6, lerp(30, -40, w), lerp(96, 38, w), lerp(-75, 0, w)); }
+          else if (local < 7.6) { w = smooth((local - 6.85) / 0.225); arms(p, lerp(6, 150, w), -40 * (1 - w), 38 * (1 - w), 0); }
+          else { w = smooth((local - 7.6) / 0.4); arms(p, lerp(150, 6, w), 30 * w, 96 * w, -75); }
+        },
+        moonwalk: function (p, b) {
+          // the heel lifts by folding the knee, the toe staying on the snow
+          var step = Math.sin(Math.PI * frac(b)), L = Math.floor(b) % 2 ? 'L' : 'R';
+          p['kick' + L] = 8 * step; p['knee' + L] = 48 * step;
+          both(p, 'elbow', 22);
+        },
+        twist: function (p, b) {
+          p.squat = 0.24 + 0.1 * (1 - Math.cos(TAU * mod(b, 8) / 8)) / 2;
+          p.armL = 0; p.armR = 0; both(p, 'elbow', 85);
+        },
+        conga: function (p, b) {
+          var beat = Math.floor(mod(b, 4)), h = hop(frac(b));
+          if (beat < 3) p['knee' + (beat % 2 ? 'L' : 'R')] = 42 * h;
+          both(p, 'elbow', 14);
+        },
+        cossack: function (p, b, d) {
+          // really squatting now: down on one folded leg, the other shot out to the side; up for the shout
+          var f = frac(b), k = hop(f / 0.8), left = (Math.floor(b) + d.i) % 2 === 0, shout = Math.floor(mod(b, 4)) === 3;
+          var hey = shout ? hop(f / 0.9) : 0, s = 0.8 * (1 - hey);
+          arms(p, lerp(-14, 150, hey), 26 * (1 - hey), 114 * (1 - hey), -84);
+          fold(p, left ? 'R' : 'L', s); fold(p, left ? 'L' : 'R', shout ? s : s * (1 - k));
+        },
+        sprinkler: function (p, b) { p.armL = 96; p.elbowL = 125; p.twistL = 90; p.squat = 0.14 * give(frac(b)); },
+        hands: function (p, b) {
+          var local = mod(b, 8), wig = smooth((local - 4) / 0.3) * (1 - smooth((local - 5.7) / 0.3)), clap = smooth((local - 6) / 0.3) * (1 - smooth((local - 7.7) / 0.3));
+          p.squat = 0.2 * wig + 0.2 * give(frac(b)) * clap;
+          both(p, 'elbow', 28 * clap); both(p, 'twist', 90);
+        },
+        jog: function (p, b) {
+          var s = Math.sin(Math.PI * b);
+          p.kneeL = 86 * Math.max(0, s); p.kneeR = 86 * Math.max(0, -s);
+          p.armL = 0; p.armR = 0; both(p, 'elbow', 85);
+        },
+        swap: function (p, b, d) {
+          if (d.role === 'solo') { both(p, 'elbow', 25); both(p, 'twist', 90); p.squat = 0.18 * give(frac(b)); return; }
+          var s = Math.sin(Math.PI * b);
+          p.kneeL = 36 * Math.max(0, s); p.kneeR = 36 * Math.max(0, -s);
+          both(p, 'elbow', 28);
+        },
+        jumprope: function (p, b) {
+          // hooves low at the sides turning the rope from the wrist; knees give on each landing, tucked on the high one
+          var f = frac(b), r = TAU * b;
+          arms(p, -8, 10 * Math.sin(r), 34, 60 + 25 * Math.sin(r));
+          p.squat = 0.28 * give(f);
+          if (Math.floor(mod(b, 4)) === 3) { var h = hop(f / 0.9); p.air = smooth(h / 0.25); both(p, 'knee', 55 * h); both(p, 'kick', 28 * h); }
+        },
+        rock: function (p, b) {
+          // one mitten out along the neck, the other strumming across the belly from the elbow; knees bent, bouncing
+          var local = mod(b, 8), beat = Math.abs(Math.sin(Math.PI * b));
+          var mill = smooth((local - 6) / 0.25) * (1 - smooth((local - 7.25) / 0.25)); // the windmill: the arm goes straight
+          p.elbowL = 24; p.twistL = 90;
+          p.armR = -4 - (local >= 6 && local < 7.5 ? 720 * (local - 6) / 1.5 : 0);
+          p.swingR = 26 * (1 - mill); p.elbowR = (100 + 18 * Math.sin(TAU * 2 * b)) * (1 - mill); p.twistR = -80;
+          p.squat = 0.16 + 0.1 * beat;
+        },
+        pirouette: function (p, b, d) {
+          // front legs curved into a ring overhead, one hind hoof drawn up to the other knee
+          var local = mod(b, 8), up = smooth(local / 0.5) * (1 - smooth((local - 7.5) / 0.5)), L = d.i % 2 ? 'R' : 'L';
+          p.armL = 128 * up; p.armR = -128 * up; both(p, 'elbow', 62 * up); both(p, 'twist', 90);
+          p['leg' + L] = (L === 'L' ? 40 : -40) * up; p['knee' + L] = 105 * up; p['kneeTwist' + L] = 90;
+        },
+        ski: function (p, b) { p.squat = 0.36 * (1 - Math.pow(Math.abs(Math.cos(Math.PI * b / 2)), 8)); both(p, 'elbow', 55); },
+        jacks: function (p, b) { p.squat = 0.24 * give(frac(b)); },
+        cancan: function (p, b) {
+          onHip(p, 'L'); onHip(p, 'R');
+          // each kick starts from the knee: up it comes, then the shin flicks out straight
+          var m = mod(b, 2);
+          p.kneeL = 70 * hop(m / 0.85) * (1 - smooth((m - 0.15) / 0.3)); p.kneeR = 70 * hop((m - 1) / 0.85) * (1 - smooth((m - 1.15) / 0.3));
+        },
+        snap: function (p, b) {
+          var click = Math.pow((1 - Math.cos(Math.PI * b)) / 2, 5);
+          both(p, 'elbow', 34);
+          if (mod(b, 4) < 2) { p.armR = -22 - 26 * click; p.elbowR = 34 + 80 * click; p.twistR = 90 * click; }
+          else { p.armL = 22 + 26 * click; p.elbowL = 34 + 80 * click; p.twistL = 90 * click; }
+          p.squat = 0.1 + 0.08 * Math.pow(Math.cos(Math.PI * b), 2);
+        },
+        bells: function (p, b) { both(p, 'elbow', 24); p.squat = 0.2 * give(frac(b)); },
+        sleigh: function (p, b) {
+          // sitting on the box, reins in bent front legs, bumping along
+          var tug = Math.sin(TAU * b);
+          p.swingL = 40 + 10 * tug; p.swingR = 40 - 10 * tug; p.elbowL = 55 - 14 * tug; p.elbowR = 55 + 14 * tug;
+          p.squat = 0.34 - 0.12 * hop(frac(b));
+        },
+        jive: function (p, b, d) {
+          var s = Math.sin(Math.PI * b);
+          p.kneeL = 50 * Math.max(0, s); p.kneeR = 50 * Math.max(0, -s);
+          both(p, 'elbow', 30);
+          if (d.role === 'solo') both(p, 'twist', 90);
+          else p['elbow' + (d.role === 'lead-r' ? 'R' : 'L')] = 8; // the joined hooves: that leg stays long
+        },
+        carol: function (p, b, d) {
+          if (d.role === 'solo') { p.elbowR = 35; p.twistR = 90; p.armL = -8; p.swingL = 30; p.elbowL = 95; p.twistL = -50; return; }
+          // the song sheet held up in both mittens in front of the chest
+          arms(p, -10, 30, 96, -52);
+          p.squat = 0.1 * (1 - hop(frac(b)));
+        },
+        maracas: function (p, b) {
+          var sw = Math.sin(Math.PI * b / 2), shake = Math.sin(TAU * 2 * b);
+          p.armL = 52 + 10 * sw; p.armR = -52 + 10 * sw; p.elbowL = 88 + 12 * shake; p.elbowR = 88 - 12 * shake; both(p, 'twist', 90);
+          p.squat = 0.12 + 0.06 * Math.pow(Math.cos(Math.PI * b), 2);
+        },
+        hitch: function (p, b) {
+          // a mitten jerked back over the shoulder from the elbow, the other on the hip; then a clap
+          var T = [
+            { armR: -46, elbowR: 118, twistR: 90, armL: 14, elbowL: 100, twistL: -88 },
+            { armL: -4, armR: 4, swingL: 30, swingR: 30, elbowL: 110, elbowR: 110, twistL: -80, twistR: -80 },
+            { armL: 46, elbowL: 118, twistL: 90, armR: -14, elbowR: 100, twistR: -88 }
+          ];
+          function which(i) { i = mod(i, 8); return i % 4 === 3 ? 1 : i < 4 ? 0 : 2; }
+          var n = Math.floor(b), f = frac(b), now = which(n), jerk = hit(f);
+          keys([T[which(n - 1)], T[now]], 1, smooth(f / 0.25), p, ['armL', 'armR', 'swingL', 'swingR', 'elbowL', 'elbowR', 'twistL', 'twistR']);
+          if (now === 0) p.elbowR -= 38 * jerk; else if (now === 2) p.elbowL -= 38 * jerk;
+          p.squat = 0.14 * give(f);
+        },
+        pony: function (p, b) {
+          var paw = Math.sin(TAU * b);
+          arms(p, 0, 14, 72, 0); p.elbowL += 26 * paw; p.elbowR -= 26 * paw;
+          p.squat = 0.2 * give(frac(2 * b));
+        },
+        snowfall: function (p, b, d) {
+          // they sink a little as the snow comes down, and rise again as they reach up
+          var local = mod(b + d.i * 0.5, 4), up = local < 1 ? smooth(local) : 1 - smooth((local - 1) / 3);
+          p.squat = 0.3 * (1 - up); both(p, 'elbow', 18);
+        },
+        sail: function (p, b) {
+          // the knee on the low side of the deck folds
+          var roll = Math.sin(Math.PI * b / 2);
+          stepLeg(p, 'R', 15 * Math.max(0, roll), 30 * Math.max(0, roll)); stepLeg(p, 'L', 15 * Math.max(0, -roll), 30 * Math.max(0, -roll));
+          both(p, 'elbow', 14); both(p, 'twist', 90);
+        },
+        heave: function (p, b) {
+          // the pull comes from the elbows, sitting back into it
+          var local = mod(b, 2), pull = local < 1 ? smooth(local / 0.4) : 1 - smooth(local - 1);
+          both(p, 'elbow', 85 * pull); both(p, 'twist', -40); p.squat = 0.32 * pull;
+        },
+        look: function (p, b, d) {
+          // one mitten folded up to the brow, the other on the hip
+          if (d.i % 2) { p.armL = 121; p.swingL = 12; p.elbowL = 63; p.twistL = 90; onHip(p, 'R'); }
+          else { p.armR = -121; p.swingR = 12; p.elbowR = 63; p.twistR = 90; onHip(p, 'L'); }
+          p.squat = 0.08;
+        },
+        stuck: function (p, b) {
+          var wr = Math.sin(Math.PI * b);
+          both(p, 'elbow', 18); p.elbowL += 14 * wr; p.elbowR -= 14 * wr; both(p, 'twist', 90);
+          stepLeg(p, 'L', 12 * Math.max(0, wr), 36 * Math.max(0, wr)); stepLeg(p, 'R', 12 * Math.max(0, -wr), 36 * Math.max(0, -wr));
+        },
+        prance: function (p, b) {
+          var s = Math.sin(Math.PI * b);
+          p.kneeL = 84 * Math.max(0, s); p.kneeR = 84 * Math.max(0, -s);
+          arms(p, 0, 24, 74, 0); p.elbowL += 26 * s; p.elbowR -= 26 * s;
+        },
+        waltz: function (p, b, d) {
+          // down on the first beat of the bar, up on the other two
+          p.squat = 0.2 * (1 - rise(b));
+          if (d.role === 'solo') { both(p, 'elbow', 50); both(p, 'twist', -30); return; }
+          var near = d.role === 'lead-r' ? 'R' : 'L', far = near === 'R' ? 'L' : 'R';
+          p['elbow' + near] = 12; p['elbow' + far] = 60; p['twist' + far] = -40; // one leg long to the joined hooves, the other round the partner
+        },
+        lilt: function (p, b) { both(p, 'elbow', 26); both(p, 'twist', 90); p.squat = 0.14 * (1 - rise(b)); },
+        toast: function (p, b) { both(p, 'elbow', 18); both(p, 'twist', 90); p.squat = 0.16 * give(frac(b)); },
+        promenade: function (p, b) {
+          var s = Math.sin(Math.PI * b);
+          p.kneeL = 36 * Math.max(0, s); p.kneeR = 36 * Math.max(0, -s);
+          both(p, 'elbow', 26);
+        }
+      };
+      Object.keys(BENDS).forEach(function (name) {
+        var routine = MOVES[name], bend = BENDS[name];
+        MOVES[name] = function (b, d) { var p = routine(b, d); bend(p, b, d); return p; };
+      });
+      /*
         A song's dance is its own: written out for it above, and read here into steps.
         Each step is a routine, how many beats it lasts, and how fast it is danced.
       */
@@ -3061,6 +3495,7 @@
         p.dy = -32 * hh; p.sx = 1 + 0.03 * q; p.sy = 1 - 0.03 * q; p.shadow = 1 - 0.45 * hh;
         p.armL = 145 + 20 * Math.sin(TAU * local); p.armR = -145 - 20 * Math.sin(TAU * local + 1);
         p.legL = 24 * hh; p.legR = -24 * hh;
+        p.squat = 0.3 * give(f); p.elbowL = p.elbowR = 14;
         p.torso = 5 * Math.sin(Math.PI * local);
         p.head = -10 * Math.sin(Math.PI * local);
         if (Math.floor(local) % 4 === 3) p.turn = 360 * smooth(f / 0.9);
@@ -3069,6 +3504,10 @@
 
       // the pose at beat b of a part of a song; where one routine hands over to the next, the two blend across a beat
       function poseAt(part, b, d) {
+        if (window.__forceMove && MOVES[window.__forceMove]) {
+          BAR = window.__forceBar || 4;
+          return MOVES[window.__forceMove](window.__forceBeat || 0, d);
+        }
         BAR = part.meter || 4;
         var at = stepAt(part, b), now = danced(at, b, d), half = BLEND_BEATS / 2;
         var starting = b >= 0 && at.start > 0 && b - at.start < half, ending = !starting && at.end - b < half;
@@ -3081,79 +3520,203 @@
         return pose;
       }
 
-      // the reindeer and their parts, looked up once
+      /*
+        The reindeer and their parts, looked up once. The trunk, head and scarf are drawn in the template; the
+        limbs are built here, each in two halves (upper and lower) with a hoof or a mitten at the end, so that
+        elbows and knees can bend. Where the limbs join the body, and how long each half is, in the drawing's
+        own units (it is 100 wide and 156 tall):
+      */
+      var NS = 'http://www.w3.org/2000/svg';
+      var SH_R = 19, SH_Y = 73, HIP_R = 8.5, HIP_Y = 110, ARM1 = 14, ARM2 = 13, LEG1 = 15, LEG2 = 14;
+      var SIT_DROP = 23; // how far the body comes down when they sit in the snow
+      // a mitten in the scarf's colour: ribbed cuff, rounded hand, and a thumb that place() keeps on the upper side
+      var ARM_TIP =
+        '<g class="thumb"><ellipse cx="5.7" cy="4.6" rx="2.3" ry="3.5" transform="rotate(-24 5.7 4.6)" fill="var(--scarf)" /><ellipse cx="6.1" cy="5" rx="1.5" ry="2.8" transform="rotate(-24 6.1 5)" fill="#000" opacity="0.2" /></g>' +
+        '<path d="M-5.1 1 C -5.9 5.6, -4.8 10.9, 0 11.1 C 4.8 10.9, 5.9 5.6, 5.1 1 Z" fill="var(--scarf)" />' +
+        '<path d="M2.2 1 C 3 5.6, 2.6 9.4, 0.6 11.05 C 4.9 10.6, 5.9 5.6, 5.1 1 Z" fill="#000" opacity="0.18" />' +
+        '<path d="M-3.4 3.4 C -3.8 5.6, -3.4 7.4, -2.6 8.6" stroke="#fff" stroke-width="1.1" opacity="0.35" fill="none" stroke-linecap="round" />' +
+        '<rect x="-5.9" y="-2.4" width="11.8" height="4.6" rx="2.1" fill="var(--scarf)" /><rect x="-5.9" y="-2.4" width="11.8" height="4.6" rx="2.1" fill="#000" opacity="0.14" />' +
+        '<path d="M-3.6 -1.9 v 3.6 M-1.2 -2.1 v 4 M1.2 -2.1 v 4 M3.6 -1.9 v 3.6" stroke="#000" stroke-width="0.7" opacity="0.16" />' +
+        '<path d="M-4.6 -1.5 H 4.6" stroke="#fff" stroke-width="0.9" opacity="0.3" stroke-linecap="round" />';
+      // a hind hoof with its fluffy cuff
+      var LEG_TIP =
+        '<g transform="scale(1.12)"><path d="M-6 0.2 q 1 -2.6 3.2 -1.8 q 1.4 -2 3.6 -0.4 q 2 -1.2 3.4 0.2 q 2 0.4 1.6 2.6 z" fill="#f5e6cb" /><path d="M-6.6 8 C -7 3, -4.4 0, 0 0 C 4.4 0, 7 3, 6.6 8 C 4.4 8.8, -4.4 8.8, -6.6 8 Z" fill="#4a2e1c" /><path d="M0 0.8 V 8" stroke="#2c1a0f" stroke-width="0.8" /><path d="M-4.4 3.4 Q -3.4 1.6 -1.4 1.3" stroke="#7a5238" stroke-width="1" fill="none" stroke-linecap="round" /></g>';
+      // one half of a limb: fur, a darker stripe down one side and a lighter one down the other
+      function limbHalf(W, len) {
+        return '<g class="len"><rect x="' + (-W / 2) + '" y="0" width="' + W + '" height="' + len + '" fill="#9a6339" />' +
+          '<rect x="' + (W / 2 - 4) + '" y="0" width="2.9" height="' + len + '" fill="#7a4827" />' +
+          '<rect x="' + (-W / 2 + 1.3) + '" y="0" width="1.4" height="' + len + '" fill="#bd8250" /></g>';
+      }
+      function makeLimb(arm) {
+        var g = document.createElementNS(NS, 'g'), W1 = arm ? 10.5 : 12.5, W2 = arm ? 9 : 10.5, len2 = arm ? ARM2 : LEG2;
+        g.innerHTML =
+          '<g><circle r="' + (W1 / 2) + '" fill="#9a6339" />' + limbHalf(W1, arm ? ARM1 : LEG1) + '</g>' +
+          '<g><circle r="' + ((W1 + W2) / 4 + 0.3) + '" fill="#9a6339" /><circle cy="' + len2 + '" r="' + (W2 / 2) + '" fill="#9a6339" />' + limbHalf(W2, len2) + '</g>' +
+          '<g>' + (arm ? ARM_TIP : LEG_TIP) + '</g>';
+        var s1 = g.children[0], s2 = g.children[1];
+        return { g: g, s1: s1, len1: s1.querySelector('.len'), s2: s2, len2: s2.querySelector('.len'), cap2: s2.children[1], tip: g.children[2], thumb: g.querySelector('.thumb') };
+      }
       var cast = [].map.call(row.querySelectorAll('.deer'), function (el, i) {
         var q = function (sel) { return el.querySelector(sel); };
+        // hind legs behind the trunk; each front leg twice, in front of the trunk and (for the far side in a turn) behind it
+        var back = q('.limbs-back'), front = q('.limbs-front'), limbs = {};
+        ['legL', 'legR', 'armLb', 'armRb'].forEach(function (k) { limbs[k] = makeLimb(k.charAt(0) === 'a'); back.appendChild(limbs[k].g); });
+        ['armLf', 'armRf'].forEach(function (k) { limbs[k] = makeLimb(true); front.appendChild(limbs[k].g); });
+        limbs.armLb.g.style.display = limbs.armRb.g.style.display = 'none';
         return {
           el: el, i: i, gx: 0, px: 0, swap: 100,
           role: el.classList.contains('solo') ? 'solo' : el.classList.contains('lead-r') ? 'lead-r' : 'lead-l',
           dir: el.classList.contains('lead-r') ? 1 : el.classList.contains('lead-l') ? -1 : 0,
-          mover: q('.mover'), dancer: q('.dancer'), torso: q('.torso'), head: q('.head'),
-          armL: q('.arm-l'), armR: q('.arm-r'), legL: q('.leg-l'), legR: q('.leg-r'), shadow: q('.shadow'),
-          armLB: q('.arm-l-b'), armRB: q('.arm-r-b'),
+          mover: q('.mover'), dancer: q('.dancer'), torso: q('.torso'), head: q('.head'), shadow: q('.shadow'),
+          limbs: limbs, footShade: el.querySelectorAll('.foot-shade'), armBehind: { L: false, R: false },
           // the parts that slide round the body and across the head in a turn
           body: q('.fx-body'), belly: q('.fx-belly'), bell: q('.fx-bell'), scarfEnd: q('.fx-send'), knot: q('.fx-knot'),
           tail: q('.fx-tail'), spine: q('.fx-spine'), ears: q('.fx-ears'), antlerL: q('.fx-ant-l'), antlerR: q('.fx-ant-r'), earIn: el.querySelectorAll('.ear-in'),
           eyeL: q('.fx-eye-l'), eyeR: q('.fx-eye-r'), muzzle: q('.fx-muz'), nose: q('.fx-nose'),
-          tips: { armL: q('.arm-l .tip'), armLB: q('.arm-l-b .tip'), armR: q('.arm-r .tip'), armRB: q('.arm-r-b .tip'), legL: q('.leg-l .tip'), legR: q('.leg-r .tip') },
-          turned: false, behindL: false, behindR: false
+          turned: false, cur: rest(), headByScript: false, drawn: false
         };
       });
 
+      // these say which way a joint folds, not how far, so they are not scaled with the strength of the dance
+      var NOT_SCALED = { twistL: 1, twistR: 1, kneeTwistL: 1, kneeTwistR: 1 };
       function draw(d, p, a) {
         // a = overall strength (0 still, 1 full); everything eases from the standing pose toward p
-        d.mover.style.transform = 'translateX(' + (p.dx * a).toFixed(2) + 'px)';
-        d.dancer.style.transform = 'translateY(' + (p.dy * a).toFixed(2) + 'px) scale(' + lerp(1, p.sx, a).toFixed(4) + ',' + lerp(1, p.sy, a).toFixed(4) + ')';
-        d.torso.style.transform = 'rotate(' + (p.torso * a).toFixed(2) + 'deg)';
-        d.shadow.style.transform = 'scale(' + lerp(1, p.shadow, a).toFixed(4) + ')';
-        // the limbs and the turn are worked out in three dimensions and flattened onto the screen
-        var th = p.turn * a * RAD, sinT = Math.sin(th), cosT = Math.cos(th);
-        var ft = faceTurn(sinT, cosT);
-        // side on, the head sits a little forward of the body
-        d.head.style.transform = 'translate(' + (2 * ft.side * ft.u * (1 - ft.v)).toFixed(2) + 'px,' + (p.headY * a).toFixed(2) + 'px) rotate(' + (p.head * a).toFixed(2) + 'deg)';
-        d.legL.style.transform = limb(-1, p.legL * a * RAD, p.kickL * a * RAD, 7, 0, sinT, cosT);
-        d.tips.legL.style.transform = limbTip;
-        d.legR.style.transform = limb(1, -p.legR * a * RAD, p.kickR * a * RAD, 7, 0, sinT, cosT);
-        d.tips.legR.style.transform = limbTip;
-        // a front leg on the far side of the body is drawn by its copy behind the body
-        var behindL = sinT < -0.2, behindR = sinT > 0.2;
-        (behindL ? d.armLB : d.armL).style.transform = limb(-1, (p.armL * a + ARM_REST) * RAD, p.swingL * a * RAD, 15, ARM_REST, sinT, cosT);
-        (behindL ? d.tips.armLB : d.tips.armL).style.transform = limbTip;
-        (behindR ? d.armRB : d.armR).style.transform = limb(1, (-p.armR * a + ARM_REST) * RAD, p.swingR * a * RAD, 15, -ARM_REST, sinT, cosT);
-        (behindR ? d.tips.armRB : d.tips.armR).style.transform = limbTip;
-        if (behindL !== d.behindL) { d.behindL = behindL; show(d.armLB, behindL); show(d.armL, !behindL); }
-        if (behindR !== d.behindR) { d.behindR = behindR; show(d.armRB, behindR); show(d.armR, !behindR); }
-        turnParts(d, sinT, cosT, ft);
+        var q = d.cur;
+        for (var k in p) q[k] = k === 'sx' || k === 'sy' || k === 'shadow' ? lerp(1, p[k], a) : NOT_SCALED[k] ? p[k] : p[k] * a;
+        d.headByScript = true;
+        render(d, q, true);
       }
 
       var RAD = Math.PI / 180;
-      var ARM_REST = 29; // the front legs are drawn hanging this many degrees out from straight down
+      var ARM_REST = 29; // with a front leg's pose at 0 it hangs this many degrees out from straight down
       function show(el, on) { el.style.display = on ? 'inline' : 'none'; }
 
       /*
-        One limb, as a transform. side: -1 = the limb on our left when the reindeer faces us, 1 = on our right.
-        out = how far it is lifted out to the side, fwd = how far it is swung forward (radians); R = how far
-        its joint is from the middle of the body; restDeg = the angle it is drawn at.
-        The joint circles the body as it turns. The limb points down, tipped outward by `out` and forward by
-        `fwd`; seen from our side that gives a direction on screen and a length, shorter when it points
-        toward us or away. So a limb held out to the side swings round with the body instead of staying flat.
-        A limb pointing our way must not look squashed: it gets a little thicker, and the cuff and hoof at its
-        end keep their own shape and grow as they come closer (limbTip is the transform for them).
+        The limbs are worked out in three dimensions and flattened onto the screen.
+        frame3: the way the upper half of a limb points (u), given how far it is lifted out to the side and how
+        far it is swung forward, with two directions square to it: b0 = "forward" for that limb, b1 = "outward
+        and up" for it. side: -1 = the limb on our left when the reindeer faces us, 1 = on our right.
+        lower: the way the lower half points: the upper half's direction, folded by e at the joint; r picks the
+        way it folds (0 = forward for an elbow and back for a knee, 90 degrees = out and up, -90 = in across the body).
       */
-      var limbTip = '';
-      function limb(side, out, fwd, R, restDeg, sinT, cosT) {
-        var vx = Math.sin(out) * side * cosT + Math.sin(fwd) * Math.cos(out) * sinT;
-        var vy = Math.cos(out) * Math.cos(fwd);
-        var len = Math.sqrt(vx * vx + vy * vy);
-        if (len < 0.35) { vy += 0.35 - len; len = Math.sqrt(vx * vx + vy * vy); } // pointing straight at us: keep a stub
-        var angle = Math.atan2(-vx, vy) / RAD;
-        // how much it points toward us (1) or away (-1)
-        var toward = -Math.sin(out) * side * sinT + Math.sin(fwd) * Math.cos(out) * cosT;
-        var size = 1 + (toward > 0 ? 0.3 : 0.15) * toward, rest = Math.abs(restDeg);
-        limbTip = (rest ? 'rotate(' + rest + 'deg) ' : '') + 'scale(' + size.toFixed(3) + ',' + (size / len).toFixed(3) + ')' + (rest ? ' rotate(' + (-rest) + 'deg)' : '');
-        return 'translateX(' + (side * R * (cosT - 1)).toFixed(2) + 'px) rotate(' + angle.toFixed(2) + 'deg) scale(' + (1 + 0.12 * Math.max(0, toward)).toFixed(3) + ',' + len.toFixed(3) + ')' +
-          (restDeg ? ' rotate(' + (-restDeg) + 'deg)' : '');
+      function frame3(side, out, fwd) {
+        var so = Math.sin(out), co = Math.cos(out), sf = Math.sin(fwd), cf = Math.cos(fwd);
+        return { u: [side * so, co * cf, co * sf], b0: [0, -sf, cf], b1: [side * co, -so * cf, -so * sf] };
       }
+      function lower(f, e, r, sign) {
+        var ce = Math.cos(e), se = Math.sin(e) * sign, cr = Math.cos(r), sr = Math.sin(r), v = [];
+        for (var i = 0; i < 3; i++) v[i] = ce * f.u[i] + se * (cr * f.b0[i] + sr * f.b1[i]);
+        return v;
+      }
+      /*
+        Put one limb on the screen: its joint circles the body as the reindeer turns (R = how far the joint is
+        from the middle, y0 = its height); each half gets shorter as it points toward us or away, the knee or
+        elbow and the hoof or mitten grow a little as they come closer, and a hoof on the ground lies flat
+        (flat = 1). Returns where the end of the limb is, across the drawing.
+      */
+      function place(limb, side, R, y0, v1, v2, L1, L2, sinT, cosT, flat) {
+        var x0 = 50 + side * R * cosT;
+        var ax = v1[0] * cosT + v1[2] * sinT, ay = v1[1], at = -v1[0] * sinT + v1[2] * cosT;
+        var bx = v2[0] * cosT + v2[2] * sinT, by = v2[1], bt = -v2[0] * sinT + v2[2] * cosT;
+        var la = Math.sqrt(ax * ax + ay * ay), lb = Math.sqrt(bx * bx + by * by);
+        var angA = la < 0.02 ? 0 : Math.atan2(-ax, ay) / RAD;
+        var angB = Math.atan2(-bx, by + Math.max(0, 0.3 - lb)) / RAD; // pointing straight at us: the end stays the right way up
+        var jx = x0 + L1 * ax, jy = y0 + L1 * ay, ex = jx + L2 * bx, ey = jy + L2 * by;
+        var nearJ = at * L1 / 28, nearE = (at * L1 + bt * L2) / 28;   // how far the joint and the end have come toward us
+        limb.s1.style.transform = 'translate(' + x0.toFixed(2) + 'px,' + y0 + 'px) rotate(' + angA.toFixed(2) + 'deg)';
+        limb.len1.style.transform = 'scale(' + (1 + 0.1 * Math.max(0, at)).toFixed(3) + ',' + Math.max(la, 0.01).toFixed(3) + ')';
+        limb.s2.style.transform = 'translate(' + jx.toFixed(2) + 'px,' + jy.toFixed(2) + 'px) rotate(' + angB.toFixed(2) + 'deg) scale(' + (1 + 0.2 * nearJ).toFixed(3) + ')';
+        limb.len2.style.transform = 'scale(1,' + Math.max(lb, 0.01).toFixed(3) + ')';
+        limb.cap2.style.transform = 'translateY(' + (-(1 - lb) * L2).toFixed(2) + 'px)';
+        limb.tip.style.transform = 'translate(' + ex.toFixed(2) + 'px,' + ey.toFixed(2) + 'px) rotate(' + (angB * (1 - flat)).toFixed(2) + 'deg) scale(' + (1 + 0.3 * nearE).toFixed(3) + ')';
+        if (limb.thumb) {
+          // The thumb sits on whichever side of the mitten is uppermost. With the leg hanging down neither side
+          // is, so it goes to the front (toward the body when they face us); straight up, toward the head.
+          // It changes side by narrowing to nothing behind the hand and widening again on the other side.
+          var sn = Math.sin(angB * RAD), cs = Math.cos(angB * RAD);
+          var down = smooth((cs - 0.5) / 0.4), high = smooth((-cs - 0.75) / 0.2);
+          var upper = Math.max(-1, Math.min(1, -sn / 0.2)), fore = -side * (1 - Math.abs(sinT)) + sinT;
+          limb.thumb.style.transform = 'scaleX(' + (upper * (1 - down - high) + fore * down + side * high).toFixed(3) + ')';
+        }
+        return ex;
+      }
+      // a hind leg's two directions. A squat opens the thighs, brings them forward and folds the knees inward,
+      // so the hooves stay under the hips.
+      function legDirs(side, out, kick, knee, twist, squat) {
+        var k = knee + 80 * squat, f = frame3(side, (out + 30 * squat) * RAD, (kick + 26 * squat) * RAD);
+        var tw = k > 0.01 ? (twist * knee + 62 * 80 * squat) / k : 0;
+        return { v1: f.u, v2: lower(f, k * RAD, tw * RAD, -1) };
+      }
+      // write a whole pose onto one reindeer (the head only when the script, not the CSS, is posing it)
+      function render(d, p, withHead) {
+        var th = p.turn * RAD, sinT = Math.sin(th), cosT = Math.cos(th), ft = faceTurn(sinT, cosT), air = p.air;
+        var lL = legDirs(-1, p.legL, p.kickL, p.kneeL, p.kneeTwistL, p.squat), lR = legDirs(1, -p.legR, p.kickR, p.kneeR, p.kneeTwistR, p.squat);
+        var reachL = LEG1 * lL.v1[1] + LEG2 * lL.v2[1], reachR = LEG1 * lR.v1[1] + LEG2 * lR.v2[1], reach = Math.max(reachL, reachR);
+        // the body comes down until the lower hoof is on the ground (unless they are in the air, or sitting)
+        var drop = (LEG1 + LEG2 - reach) * (1 - air);
+        d.mover.style.transform = 'translateX(' + p.dx.toFixed(2) + 'px)';
+        d.dancer.style.transform = 'translateY(' + (p.dy + drop).toFixed(2) + 'px) scale(' + p.sx.toFixed(4) + ',' + p.sy.toFixed(4) + ')';
+        d.torso.style.transform = 'rotate(' + p.torso.toFixed(2) + 'deg)';
+        // how far the lower hoof is off the ground: the shadow thins out, and the shade under each hoof goes
+        var up = Math.max(0, -p.dy + (LEG1 + LEG2 - reach) * air), high = clamp01(up / 34), touch = clamp01(1 - up / 2.5);
+        d.shadow.style.transform = 'scale(' + (p.shadow * (1 - 0.12 * high)).toFixed(4) + ')';
+        d.shadow.style.opacity = (1 - 0.45 * high).toFixed(3);
+        // side on, the head sits a little forward of the body
+        if (withHead) d.head.style.transform = 'translate(' + (2 * ft.side * ft.u * (1 - ft.v)).toFixed(2) + 'px,' + p.headY.toFixed(2) + 'px) rotate(' + p.head.toFixed(2) + 'deg)';
+        // the hind legs stay behind the trunk whichever way they point, so a lifted leg never lies across the belly
+        var flatL = clamp01(1 - (reach - reachL) / 3) * (1 - air), flatR = clamp01(1 - (reach - reachR) / 3) * (1 - air);
+        var xL = place(d.limbs.legL, -1, HIP_R, HIP_Y, lL.v1, lL.v2, LEG1, LEG2, sinT, cosT, flatL);
+        var xR = place(d.limbs.legR, 1, HIP_R, HIP_Y, lR.v1, lR.v2, LEG1, LEG2, sinT, cosT, flatR);
+        d.footShade[0].style.transform = 'translateX(' + xL.toFixed(2) + 'px)'; d.footShade[0].style.opacity = (0.9 * touch * clamp01(1 - (reach - reachL) / 2)).toFixed(3);
+        d.footShade[1].style.transform = 'translateX(' + xR.toFixed(2) + 'px)'; d.footShade[1].style.opacity = (0.9 * touch * clamp01(1 - (reach - reachR) / 2)).toFixed(3);
+        // a front leg on the far side of the body is drawn by its copy behind the body
+        var behindL = sinT < -0.2, behindR = sinT > 0.2;
+        if (behindL !== d.armBehind.L) { d.armBehind.L = behindL; show(d.limbs.armLb.g, behindL); show(d.limbs.armLf.g, !behindL); }
+        if (behindR !== d.armBehind.R) { d.armBehind.R = behindR; show(d.limbs.armRb.g, behindR); show(d.limbs.armRf.g, !behindR); }
+        var fL = frame3(-1, (p.armL + ARM_REST) * RAD, p.swingL * RAD), fR = frame3(1, (-p.armR + ARM_REST) * RAD, p.swingR * RAD);
+        place(behindL ? d.limbs.armLb : d.limbs.armLf, -1, SH_R, SH_Y, fL.u, lower(fL, p.elbowL * RAD, p.twistL * RAD, 1), ARM1, ARM2, sinT, cosT, 0);
+        place(behindR ? d.limbs.armRb : d.limbs.armRf, 1, SH_R, SH_Y, fR.u, lower(fR, p.elbowR * RAD, p.twistR * RAD, 1), ARM1, ARM2, sinT, cosT, 0);
+        turnParts(d, sinT, cosT, ft);
+        d.drawn = true;
+      }
+
+      /*
+        Not dancing: each reindeer eases toward a still pose that goes with its mood. The classes on the row and
+        on each reindeer say which (the CSS does the faces and the head from the same classes):
+        upset = arms crossed (the angry ones) or hanging limp (the sad ones); sitting / seated = down in the snow,
+        hind legs out in front; nervous = hooves clasped together.
+      */
+      function stillPose(d) {
+        var p = rest(), cl = d.el.classList, upset = row.classList.contains('upset');
+        if (cl.contains('nervous')) { p.armL = -6; p.armR = 6; p.swingL = p.swingR = 30; p.elbowL = p.elbowR = 108; p.twistL = p.twistR = -80; }
+        else if (upset && cl.contains('angry')) { p.armL = -14; p.armR = 14; p.swingL = p.swingR = 26; p.elbowL = p.elbowR = 114; p.twistL = p.twistR = -84; }
+        else if (upset) { p.armL = -15; p.armR = 15; }
+        if (row.classList.contains('sitting') || cl.contains('seated')) {
+          p.air = 1; p.dy = SIT_DROP; p.shadow = 1.2;
+          p.legL = 46; p.legR = -46; p.kickL = p.kickR = 46; p.kneeL = p.kneeR = 16;
+          if (upset && cl.contains('sad')) p.torso = 3;
+        }
+        return p;
+      }
+      function settle(d, dt) {
+        var to = stillPose(d), cur = d.cur, moved = !d.drawn;
+        // sitting down is slow, everything else quicker; with reduced motion they are simply there
+        var k = reducedMotion ? 1 : 1 - Math.exp(-dt / (to.dy > cur.dy + 0.5 ? 0.3 : 0.16));
+        for (var key in to) {
+          if (Math.abs(to[key] - cur[key]) > 0.005) { cur[key] += (to[key] - cur[key]) * k; moved = true; }
+        }
+        if (d.headByScript) { d.head.style.transform = ''; d.headByScript = false; }
+        if (moved) render(d, cur, false);
+      }
+      var idling = false, idleAt = 0;
+      function idle(now) {
+        if (dancing) { idling = false; return; }
+        requestAnimationFrame(idle); // asked for first, as in frame()
+        var dt = Math.min(0.05, (now - idleAt) / 1000 || 0.016);
+        idleAt = now;
+        for (var i = 0; i < cast.length; i++) settle(cast[i], dt);
+      }
+      function startIdle() { if (!idling) { idling = true; idleAt = performance.now(); requestAnimationFrame(idle); } }
 
       // everything on the surface of the body and the head, for a reindeer facing the angle whose sine and cosine are given
       function turnParts(d, sinT, cosT, ft) {
@@ -3165,17 +3728,17 @@
         // on the front: the belly narrows as it slides to the edge; the bell and the scarf end go with it
         // (side on it is still half its width, so the body's edge cuts it to a crescent down the front)
         show(d.belly, cosT > -0.2);
-        d.belly.style.transform = 'translateX(' + (12 * sinT).toFixed(2) + 'px) scaleX(' + (0.55 + (cosT > 0 ? 0.45 : 2.2) * cosT).toFixed(3) + ')';
+        d.belly.style.transform = 'translateX(' + (13.5 * sinT).toFixed(2) + 'px) scaleX(' + (0.55 + (cosT > 0 ? 0.45 : 2.2) * cosT).toFixed(3) + ')';
         show(d.bell, cosT > -0.15);
-        d.bell.style.transform = 'translateX(' + (13 * sinT).toFixed(2) + 'px)';
+        d.bell.style.transform = 'translateX(' + (14.5 * sinT).toFixed(2) + 'px)';
         var endSin = sinT * 0.883 + cosT * 0.469, endCos = cosT * 0.883 - sinT * 0.469; // 28 degrees round from the middle
         show(d.scarfEnd, endCos > -0.2);
-        d.scarfEnd.style.transform = 'translateX(' + (15 * endSin - 7.04).toFixed(2) + 'px) scaleX(' + (0.35 + 0.65 * Math.abs(endCos)).toFixed(3) + ')';
+        d.scarfEnd.style.transform = 'translateX(' + (17 * endSin - 7.97).toFixed(2) + 'px) scaleX(' + (0.35 + 0.65 * Math.abs(endCos)).toFixed(3) + ')';
         // on the back: the tail comes into view round the side, then the scarf knot and the line of the back
         show(d.tail, cosT < 0.3);
-        d.tail.style.transform = 'translateX(' + (-14.5 * sinT).toFixed(2) + 'px) scale(' + (0.4 + 0.6 * smooth((0.3 - cosT) / 0.4)).toFixed(3) + ')';
+        d.tail.style.transform = 'translateX(' + (-16 * sinT).toFixed(2) + 'px) scale(' + (0.4 + 0.6 * smooth((0.3 - cosT) / 0.4)).toFixed(3) + ')';
         show(d.knot, cosT < 0.05);
-        d.knot.style.transform = 'translateX(' + (-13 * sinT).toFixed(2) + 'px) scaleX(' + (0.4 + 0.6 * Math.abs(cosT)).toFixed(3) + ')';
+        d.knot.style.transform = 'translateX(' + (-14.5 * sinT).toFixed(2) + 'px) scaleX(' + (0.4 + 0.6 * Math.abs(cosT)).toFixed(3) + ')';
         show(d.spine, cosT < -0.6);
 
         // the head: ears and antlers stay as they are up to side on, then close up as it turns edge on and open
@@ -3210,16 +3773,8 @@
         return { side: body < 0 ? -1 : 1, u: t <= 90 ? smooth(t / 75) : 1, v: t <= 90 ? 0 : (t - 90) / 90 };
       }
 
-      function clearPose(d) {
-        ['mover', 'dancer', 'torso', 'head', 'armL', 'armR', 'legL', 'legR', 'shadow', 'armLB', 'armRB', 'body', 'belly', 'bell',
-          'scarfEnd', 'knot', 'tail', 'ears', 'antlerL', 'antlerR', 'eyeL', 'eyeR', 'muzzle', 'nose'].forEach(function (k) { d[k].style.transform = ''; });
-        for (var tip in d.tips) d.tips[tip].style.transform = '';
-        // back to facing us: the front showing, the back and the spare front legs hidden
-        ['armL', 'armR', 'belly', 'bell', 'scarfEnd', 'eyeL', 'eyeR', 'muzzle'].forEach(function (k) { d[k].style.display = ''; });
-        ['armLB', 'armRB', 'knot', 'tail', 'spine'].forEach(function (k) { d[k].style.display = 'none'; });
-        for (var e = 0; e < d.earIn.length; e++) d.earIn[e].style.display = '';
-        d.turned = d.behindL = d.behindR = false;
-      }
+      // hand a reindeer back from the dance to its still pose (see settle): the CSS takes the head again
+      function clearPose(d) { d.drawn = false; }
       function clearPoses() { cast.forEach(clearPose); }
 
       // where we are in the music, in seconds; nudged gently toward the player's own clock
@@ -3242,6 +3797,7 @@
       var lastFrame = 0;
       function frame() {
         if (!dancing) return;
+        requestAnimationFrame(frame); // asked for first: whatever happens in this frame, the next one still comes
         if (performance.now() - lastSync > 500) { syncClock(false); lastSync = performance.now(); }
         var now = performance.now(), t = musicTime(), part = partAt(t);
         if (part !== nowPart) { if (nowPart) startFade(clock0, nowPart); nowPart = part; } // on to the next part of the song
@@ -3262,11 +3818,11 @@
             var joy = celebratePose((now - celebrateAt) / 1000 / CELEBRATE_BEAT, cast[i]);
             for (var key2 in pose) pose[key2] = lerp(pose[key2], joy[key2], party);
           }
-          // the draw: seated ones are posed by CSS, the rest ease in and out of the dance
+          // the draw: seated ones ease into their still pose, the rest ease in and out of the dance
           var st = seat[i];
-          if (st === 'seated') continue;
+          if (st === 'seated') { settle(cast[i], dt); continue; }
           if (st === 'rising') {
-            if (now < risingUntil[i]) continue;
+            if (now < risingUntil[i]) { settle(cast[i], dt); continue; }
             seat[i] = st = 'party';
             cast[i].el.classList.remove('rising');
           }
@@ -3279,7 +3835,6 @@
           }
           draw(cast[i], pose, amp * seatAmp[i]);
         }
-        requestAnimationFrame(frame);
       }
 
       // how far each reindeer slides in the kick line so the arms meet, and toward its partner in pairs
@@ -3290,15 +3845,15 @@
         });
         cast.forEach(function (d, j) {
           var gx = 0, k;
-          // the arm tips sit about 7 units inside each edge, so close the gap plus 14
-          if (j < 2) for (k = j; k < 2; k++) gx += gaps[k] + 14;
-          if (j > 2) for (k = 2; k < j; k++) gx -= gaps[k] + 14;
+          // held out, the mittens reach about 7 units past each edge, so close the gap less 14 (never stepping apart)
+          if (j < 2) for (k = j; k < 2; k++) gx += Math.max(0, gaps[k] - 14);
+          if (j > 2) for (k = 2; k < j; k++) gx -= Math.max(0, gaps[k] - 14);
           d.gx = gx;
         });
         // pairs: step halfway across the gap to the partner, less what the lean already covers
         [[0, 1], [3, 4]].forEach(function (pair) {
           if (!cast[pair[1]]) return;
-          var step = gaps[pair[0]] / 2 + 3;
+          var step = Math.max(1, gaps[pair[0]] / 2 - 6);
           cast[pair[0]].px = step;
           cast[pair[1]].px = -step;
           // trading places (swap): the distance from the middle of one to the middle of the other
@@ -3307,6 +3862,15 @@
       }
       window.addEventListener('resize', measureLine);
 
+      window.__danceTest = function () {
+        amp = 1;
+        measureLine();
+        if (!dancing) {
+          dancing = true;
+          row.classList.add('dancing');
+          requestAnimationFrame(frame);
+        }
+      };
       function startDancing() {
         if (reducedMotion) return;
         setScore(useSynth ? SYNTH_SCORE : track.parts);
@@ -3328,9 +3892,11 @@
         dancing = false;
         row.classList.remove('dancing');
         clearPoses();
+        startIdle();
       }
+      startIdle();
 
-      var STAND_UP_MS = 950; // matches the stand-up transition in the CSS
+      var STAND_UP_MS = 950; // long enough for settle() to bring them back to standing
       var standingUntil = 0;
 
       var sitTimer = null;
@@ -3611,6 +4177,126 @@
         setTimeout(flySleigh, dur + rand(22000, 38000));
       }
       setTimeout(flySleigh, 6000);
+    })();
+
+    /* ---------- penguins: every five minutes a huddle of three waddles in at one edge and stops; then, one
+       after another, the nearest to the open snow first, each flops onto its belly and slides away to the
+       other edge while the rest wait their turn. At midnight a huddle comes out and stays, hopping and
+       cheering with the reindeer, until Play is pressed; then they turn and waddle back the way they came. ---------- */
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var layer = document.querySelector('.penguins'), tpl = document.getElementById('penguin-tpl');
+      var SCARVES = ['#d63a3a', '#1f9d55', '#f5c542', '#3b82f6', '#9b59d0', '#ff8c42'];
+      var HUDDLE = 3, FLOP = 0.38; // how many come at a time, and how long (seconds) the flop onto the belly takes
+      var EVERY = 5 * 60 * 1000;  // from one huddle setting out to the next
+      var toRight = Math.random() < 0.5, timer = null, cheerers = [];
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      /*
+        One penguin. dir = 1 going right, -1 going left. It waddles in from `from` to `stop` (px across the
+        screen) at `walk` px a second, waits there until `flopAt` seconds after the huddle set out, then slides
+        at `speed` px a second. o.back = it stands in the back row: a little higher up the snow and smaller.
+        o.cheer = it cheers while it waits (flopAt is set only when it is time to go); o.walkBack = when that
+        time comes it does not slide on, it turns round and waddles back to where it came in.
+      */
+      function send(dir, o) {
+        var el = tpl.content.firstElementChild.cloneNode(true), tip = el.querySelector('.p-tip');
+        el.style.setProperty('--scarf', o.scarf);
+        el.style.width = o.W.toFixed(0) + 'px';
+        layer.appendChild(el);
+        var w = window.innerWidth, W = o.W, end = dir > 0 ? w + W * 0.5 : -W * 1.5;
+        var t0 = o.t0 = performance.now(), phase = rand(0, 6), lastPuff = 0, state = 'walking';
+        o.dir = dir; o.walkFor = Math.abs(o.stop - o.from) / o.walk;
+        el.style.setProperty('--d', (-rand(0, 0.7)).toFixed(2) + 's');
+        (function frame(now) {
+          var t = (now - t0) / 1000, x, y = -o.lift, turn = 0, face = dir;
+          if (t < o.walkFor) {
+            x = o.from + dir * o.walk * t;
+          } else if (t < o.flopAt) {
+            x = o.stop;
+            if (state === 'walking') { state = 'waiting'; el.classList.add(o.cheer ? 'cheering' : 'waiting'); }
+          } else if (o.walkBack) {
+            // home again on foot, facing the other way
+            if (state !== 'leaving') { state = 'leaving'; el.classList.remove('waiting', 'cheering'); }
+            x = o.stop - dir * o.walk * (t - o.flopAt);
+            face = -dir;
+            if (dir > 0 ? x < o.from : x > o.from) { el.remove(); return; }
+          } else {
+            // the flop: it tips forward and speeds up from a standstill to a slide, then it is away
+            var s = t - o.flopAt, k = Math.min(1, s / FLOP);
+            x = o.stop + dir * (s < FLOP ? o.speed * s * k / 2 : o.speed * FLOP / 2 + o.speed * (s - FLOP));
+            if (state !== 'sliding') {
+              tip.style.transform = 'translateY(' + (-7 * Math.sin(Math.PI * k)).toFixed(1) + 'px) rotate(' + (82 * k * k).toFixed(1) + 'deg)';
+              if (state === 'waiting') { state = 'flopping'; el.classList.remove('waiting', 'cheering'); }
+              if (k >= 0.82) { state = 'sliding'; el.classList.add('sliding'); }
+            }
+            if (state === 'sliding') {
+              y += Math.sin(now / 170 + phase) * 1.3;
+              if (o.spins) turn = 360 * Math.max(0, Math.min(1, (s - 1.4) / 0.7));
+              // snow kicked up behind
+              if (now - lastPuff > 85 && x > -W && x < w) {
+                lastPuff = now;
+                var puff = document.createElement('span'), size = rand(4, 9);
+                puff.className = 'snow-puff';
+                puff.style.width = puff.style.height = size.toFixed(0) + 'px';
+                puff.style.left = (x + (dir > 0 ? W * 0.08 : W * 0.92)).toFixed(0) + 'px';
+                layer.appendChild(puff);
+                puff.animate([
+                  { transform: 'translate(0,0) scale(1)', opacity: 0.9 },
+                  { transform: 'translate(' + (-dir * rand(10, 26)).toFixed(0) + 'px,' + (-rand(8, 22)).toFixed(0) + 'px) scale(0.3)', opacity: 0 }
+                ], { duration: rand(450, 800), easing: 'ease-out' }).onfinish = puff.remove.bind(puff);
+              }
+            }
+            if (dir > 0 ? x > end : x < end) { el.remove(); return; }
+          }
+          el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scaleX(' + face + ') rotate(' + turn.toFixed(1) + 'deg)';
+          requestAnimationFrame(frame);
+        })(t0);
+      }
+      function huddle(cheer) {
+        if (document.hidden && !cheer) { timer = setTimeout(huddle, 4000); return; }
+        var w = window.innerWidth, dir = toRight ? 1 : -1;
+        // nine tenths as wide as a reindeer, which stands them about two fifths as tall; they waddle and slide in step with their size
+        var deer = document.querySelector('.reindeer .deer'), W = (deer ? deer.getBoundingClientRect().width : 80) * 0.9;
+        var walk = W * rand(0.68, 0.8), speed = W * rand(2.7, 3.2);
+        var first = Math.floor(Math.random() * SCARVES.length), spinner = Math.random() < 0.6 ? 1 + Math.floor(Math.random() * (HUDDLE - 1)) : -1;
+        // two rows, front and back turn about, each penguin half a body behind the last; they all set out together
+        // (coming in from the left they stop clear of the music buttons in that corner)
+        var gap = W * 0.56, deep = (HUDDLE - 1) * gap, lead = deep + W * 0.35 + (dir > 0 ? 100 : 0), all = [], go = (lead + W * 1.2) / walk + rand(0.5, 0.9);
+        for (var i = 0; i < HUDDLE; i++) {
+          var back = i % 2 === 1, size = W * (back ? 0.9 : 1) * rand(0.96, 1.04), behind = i * gap + rand(-0.08, 0.08) * W;
+          // where it stops: the leader `lead` px in from the edge, the others behind it
+          var stop = dir > 0 ? lead - behind : w - lead + behind - size;
+          all.push({ scarf: SCARVES[(first + i) % SCARVES.length], W: size, back: back, lift: W * (back ? rand(0.12, 0.16) : rand(0, 0.03)),
+            from: stop - dir * (lead + W * 1.2), stop: stop, walk: walk, speed: speed * rand(0.96, 1.04), flopAt: cheer ? Infinity : go, spins: i === spinner, cheer: !!cheer });
+          go += rand(0.85, 1.25);
+        }
+        if (cheer) cheerers = all;
+        // the back row first, so the front row is drawn over it
+        all.filter(function (o) { return o.back; }).concat(all.filter(function (o) { return !o.back; })).forEach(function (o) { send(dir, o); });
+        toRight = !toRight;
+        if (!cheer) timer = setTimeout(huddle, EVERY);
+      }
+      timer = setTimeout(huddle, 7000); // the first huddle soon after the page opens, so nobody has to wait five minutes to meet them
+
+      // midnight: out they come to cheer (the countdown calls this alongside the reindeer's party)
+      window.penguinParty = function () {
+        clearTimeout(timer);
+        huddle(true);
+      };
+      // Play starts the draw: the cheering is over, and they turn and waddle back the way they came (from
+      // wherever they have got to, if they were still on their way in); then back to every five minutes
+      document.querySelector('.play-btn').addEventListener('click', function () {
+        if (!cheerers.length) return;
+        var now = performance.now();
+        cheerers.forEach(function (o) {
+          var t = (now - o.t0) / 1000;
+          if (t < o.walkFor) { o.stop = o.from + o.dir * o.walk * t; o.walkFor = t; }
+          o.walkBack = true;
+          o.flopAt = t + rand(0, 0.35);
+        });
+        cheerers = [];
+        timer = setTimeout(huddle, EVERY);
+      });
     })();
 
     /* ---------- snow ---------- */
