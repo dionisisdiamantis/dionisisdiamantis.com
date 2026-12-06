@@ -888,8 +888,8 @@
     }
 
     @media (max-width: 640px) {
-      /* keep the row clear of the music button */
-      .reindeer { padding-left: calc(56px + 1.6rem); padding-right: 0.5rem; gap: 2px; }
+      /* keep the row clear of the music buttons */
+      .reindeer { padding-left: calc(56px + 2rem); padding-right: 0.5rem; gap: 2px; }
     }
 
     /* the YouTube player only provides the sound, so keep it off screen */
@@ -903,12 +903,41 @@
       pointer-events: none;
     }
 
-    /* music toggle, bottom left */
-    .music-toggle {
+    /* the music buttons, bottom left: previous and next song above the on/off button */
+    .music-bar {
       position: fixed;
       left: calc(1.1rem + env(safe-area-inset-left));
       bottom: calc(1.1rem + env(safe-area-inset-bottom));
       z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transform-origin: 50% 100%;
+    }
+    .skip { display: flex; gap: 4px; }
+    /* the stand-in tune (no YouTube) is a single song, so there is nothing to skip to */
+    .music-bar.no-skip .skip { display: none; }
+    .skip-btn {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      background: rgba(18, 28, 60, 0.82);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.7);
+      transition: transform 0.2s, background 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .skip-btn:hover { transform: scale(1.08); background: rgba(34, 50, 100, 0.9); }
+    .skip-btn:active { transform: scale(0.92); }
+    .skip-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .skip-btn svg { width: 18px; height: 18px; }
+    .music-toggle {
       display: grid;
       place-items: center;
       width: 56px;
@@ -923,9 +952,9 @@
       -webkit-tap-highlight-color: transparent;
     }
     .music-toggle:hover { transform: scale(1.06); }
-    /* at midnight the button shrinks away and is gone for good */
-    .music-toggle.gone {
-      animation: none;
+    /* at midnight the buttons shrink away and are gone for good */
+    .music-bar.gone .music-toggle { animation: none; }
+    .music-bar.gone {
       transform: scale(0.3);
       opacity: 0;
       visibility: hidden;
@@ -945,12 +974,55 @@
     }
     @keyframes sway { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
 
+    /* shown when the browser holds the sound back until the visitor taps: sits on the card's bottom edge */
+    .start-music {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: -16px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: max-content;
+      margin: 0 auto;
+      padding: 0 1.25rem 0 1rem;
+      height: 46px;
+      border: 0;
+      border-radius: 23px;
+      background: linear-gradient(180deg, #ffe49a, #f5c542 55%, #d9a520);
+      color: #5a1a1a;
+      font: 800 1rem/1 'Schibsted Grotesk', system-ui, sans-serif;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.75), 0 0 0 0 rgba(245, 197, 66, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px) scale(0.85);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .start-music.show {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(.3,1.5,.5,1), visibility 0s;
+      animation: start-pulse 1.8s ease-out 0.6s infinite;
+    }
+    .start-music:hover { filter: brightness(1.06); }
+    .start-music:active { transform: scale(0.96); }
+    .start-music:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .start-music svg { width: 22px; height: 22px; }
+    @keyframes start-pulse {
+      0% { box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.75), 0 0 0 0 rgba(245, 197, 66, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+      100% { box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.75), 0 0 0 14px rgba(245, 197, 66, 0), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .ny-letter, .ny-year span { opacity: 1 !important; transform: none !important; }
       .play-btn { opacity: 1 !important; transform: none !important; }
       .draw { animation: none; }
       li.revealed .nl-check path { animation: none; stroke-dashoffset: 0; }
-      .lights li, .gift, .music-toggle.playing, .music-toggle.playing svg, .reindeer .deer *, .scenery .star,
+      .lights li, .gift, .music-toggle.playing, .music-toggle.playing svg, .start-music.show, .reindeer .deer *, .scenery .star,
       .aurora, .star-dot, .scenery .cabin .window, .scenery .snowman .s-arm { animation: none !important; }
       .scenery .cabin .puff { display: none; }
     }
@@ -1041,6 +1113,15 @@
       </div>
       <p class="placeholder">Stay tuned</p>
     </section>
+    <!-- appears only if the browser will not start the music by itself -->
+    <button type="button" class="start-music">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l11-2v13" />
+        <circle cx="6" cy="18" r="3" fill="currentColor" />
+        <circle cx="17" cy="16" r="3" fill="currentColor" />
+      </svg>
+      Start the music
+    </button>
     </div>
 
     <!-- the Secret Santa draw: opens in place of the card when Play is pressed -->
@@ -1353,14 +1434,30 @@
     </div>
   </template>
 
-  <button type="button" class="music-toggle" aria-pressed="false" aria-label="Play music" title="Play music">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M9 18V5l11-2v13" />
-      <circle cx="6" cy="18" r="3" fill="currentColor" />
-      <circle cx="17" cy="16" r="3" fill="currentColor" />
-      <path class="slash" d="M3 3l18 18" stroke-width="2.4" />
-    </svg>
-  </button>
+  <div class="music-bar">
+    <div class="skip">
+      <button type="button" class="skip-btn" data-skip="-1" aria-label="Previous song" title="Previous song">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 5.5v13" fill="none" />
+          <path d="M19 6v12l-9-6z" />
+        </svg>
+      </button>
+      <button type="button" class="skip-btn" data-skip="1" aria-label="Next song" title="Next song">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 5.5v13" fill="none" />
+          <path d="M5 6v12l9-6z" />
+        </svg>
+      </button>
+    </div>
+    <button type="button" class="music-toggle" aria-pressed="false" aria-label="Play music" title="Play music">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l11-2v13" />
+        <circle cx="6" cy="18" r="3" fill="currentColor" />
+        <circle cx="17" cy="16" r="3" fill="currentColor" />
+        <path class="slash" d="M3 3l18 18" stroke-width="2.4" />
+      </svg>
+    </button>
+  </div>
 
   <!-- the song comes from a YouTube player kept out of sight; if YouTube fails, a synth "Jingle Bells" plays -->
   <div class="yt-holder" aria-hidden="true"><div id="yt-player"></div></div>
@@ -1884,7 +1981,7 @@
         if (partied) return;
         partied = true;
         revealGreeting();
-        document.querySelector('.music-toggle').classList.add('gone');
+        document.querySelector('.music-bar').classList.add('gone');
         fireworks.start();
         confetti.party();
         if (window.reindeerParty) window.reindeerParty();
@@ -2068,19 +2165,30 @@
           { bpm: 126.025, at: 0.041, dance: 'bells 2' },
           { from: 7.2, bpm: 130.004, at: 7.424, dance: 'robot 2, jacks 2, twist 2, vogue 1, disco 3, robot 2, jumprope 2, sprinkler 2, moonwalk 2, jacks 2, vogue 2, disco 2, twist 2, kickline 2, roll 2, still 1' }] }
       ];
-      var queue = [], track = null, failed = 0, stallTimer = null;
-      // the next song: a new shuffle each time round, never starting with the song that has just played
-      function pickTrack() {
-        if (!queue.length) {
-          queue = TRACKS.slice();
-          for (var i = queue.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = queue[i]; queue[i] = queue[j]; queue[j] = t; }
-          if (queue.length > 1 && queue[0] === track) queue.push(queue.shift());
+      var queue = [], played = [], playedAt = -1, track = null, failed = 0, stallTimer = null;
+      // the song to play now. Forwards (step 1): the one after this if Previous has taken us back, otherwise a new one
+      // from the shuffle (a new shuffle each time round, never starting with the song that has just played).
+      // Backwards (step -1): the one before; at the very first song, that song again from the top.
+      function pickTrack(step) {
+        if (step < 0) {
+          if (playedAt > 0) playedAt--;
+        } else if (playedAt < played.length - 1) {
+          playedAt++;
+        } else {
+          if (!queue.length) {
+            queue = TRACKS.slice();
+            for (var i = queue.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = queue[i]; queue[i] = queue[j]; queue[j] = t; }
+            if (queue.length > 1 && queue[0] === track) queue.push(queue.shift());
+          }
+          played.push(queue.shift());
+          if (played.length > 100) played.shift();
+          playedAt = played.length - 1;
         }
-        track = queue.shift();
+        track = played[playedAt];
         return track;
       }
-      function nextTrack() {
-        pickTrack();
+      function nextTrack(step) {
+        pickTrack(step);
         setScore(track.parts);
         if (wanted) yt.loadVideoById(track.id); else yt.cueVideoById(track.id);
       }
@@ -2096,8 +2204,10 @@
         yt.pauseVideo();
         setState(false);
       }
-      var button = document.querySelector('.music-toggle');
-      var playing = false;
+      var bar = document.querySelector('.music-bar');
+      var button = bar.querySelector('.music-toggle');
+      var startButton = document.querySelector('.start-music');
+      var playing = false, started = false, loadedAt = performance.now(), readyAt = 0;
       var wanted = true; // music is on by default; the button shows this, not whether sound is coming out yet
 
       var yt = null, ytReady = false, useSynth = false, pendingPlay = false;
@@ -2111,6 +2221,7 @@
           events: {
             onReady: function () {
               ytReady = true;
+              readyAt = performance.now();
               yt.setVolume(70);
               if (pendingPlay || wanted) yt.playVideo();
             },
@@ -2134,7 +2245,7 @@
             onError: function () {
               // a song that will not play is skipped; anything else failing, or every song failing, means no YouTube
               if (drumMode || newYearSong || ++failed >= TRACKS.length) fallBackToSynth();
-              else nextTrack();
+              else { played.splice(playedAt--, 1); nextTrack(); } // forgotten, so Previous never lands on it
             }
           }
         });
@@ -2148,6 +2259,8 @@
       function fallBackToSynth() {
         if (useSynth) return;
         useSynth = true;
+        readyAt = performance.now();
+        bar.classList.add('no-skip');
         if (wanted) { setState(false); play(); }
       }
 
@@ -2229,8 +2342,20 @@
 
       function setState(on) {
         playing = on;
+        if (on) { started = true; startButton.classList.remove('show'); }
         updateDeer();
       }
+
+      // Browsers often hold the sound back until the visitor taps. If nothing is playing a moment after the
+      // player was ready (and it is not just still loading), offer a button; it goes for good once music has played.
+      (function offerStart() {
+        if (started) return;
+        var now = performance.now();
+        var loading = !useSynth && (!ytReady || yt.getPlayerState() === YT.PlayerState.BUFFERING);
+        var heldBack = loading ? now - loadedAt > 8000 : now - readyAt > 1500;
+        startButton.classList.toggle('show', heldBack && wanted && !celebrating && !drawMode);
+        setTimeout(offerStart, 400);
+      })();
 
       /* ---------- what the reindeer do: dance while it plays, sit and sulk when switched off ---------- */
       var row = document.querySelector('.reindeer');
@@ -3369,9 +3494,23 @@
         updateDeer();
       });
 
+      startButton.addEventListener('click', function () {
+        if (wanted && !playing) play();
+      });
+
+      // previous and next song; pressing either also switches the music on
+      bar.querySelector('.skip').addEventListener('click', function (e) {
+        var skip = e.target.closest('.skip-btn');
+        if (!skip || useSynth || !ytReady || newYearSong || drawMode || celebrating) return;
+        wanted = true;
+        showButton(true);
+        nextTrack(+skip.getAttribute('data-skip'));
+        updateDeer();
+      });
+
       // browsers block sound until the visitor interacts, so start on the first tap or key anywhere
       function onFirstGesture(e) {
-        if (button.contains(e.target)) return;
+        if (bar.contains(e.target)) return;
         document.removeEventListener('pointerdown', onFirstGesture);
         document.removeEventListener('keydown', onFirstGesture);
         if (wanted && !playing) play();
